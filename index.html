@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k147">Mouad — Software Engineer</title>
+<meta name="description" content="Portfolio of Mouad — software engineer: FastAPI backends, RAG pipelines, LLM quantization tooling, and robotics vision on the AR4.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{
+    --red:#A31F34;          /* MIT-inspired crimson accent */
+    --ink:#1a1a1a;          /* primary text */
+    --ink-soft:#555;        /* secondary text */
+    --line:#e4e4e4;         /* hairline borders */
+    --paper:#fdfdfd;        /* page background */
+    --paper-alt:#f6f5f4;    /* alternating section background */
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--red);color:#fff}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+  /* ---------- top hairline ---------- */
+  .topline{height:4px;background:var(--red)}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(253,253,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-name{font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+  .nav-name span{color:var(--red)}
+  .nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+  .nav-links a{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+  .nav-links a:hover{color:var(--red)}
+  .nav-cta{font-family:var(--mono);font-size:12.5px;color:#fff!important;background:var(--ink);padding:8px 16px;text-decoration:none;transition:background .2s}
+  .nav-cta:hover{background:var(--red)}
+  @media(max-width:720px){.nav-links li.hide-sm{display:none}}
+
+  /* ---------- hero ---------- */
+  header{padding:96px 0 84px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";display:inline-block;width:28px;height:1px;background:var(--red)}
+  h1{font-size:clamp(38px,6.4vw,68px);line-height:1.06;font-weight:700;letter-spacing:-.02em;max-width:14ch}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero-sub{margin-top:26px;font-size:19px;color:var(--ink-soft);max-width:56ch}
+  .hero-meta{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px 28px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+  .hero-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:.2s}
+  .hero-meta a:hover{color:var(--red);border-color:var(--red)}
+  .hero-grid-bg{position:absolute;right:-60px;top:-60px;width:420px;height:420px;opacity:.5;pointer-events:none}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--paper-alt)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--red)}
+  h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.01em}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:56px}
+  .about-grid p{font-size:17px;color:var(--ink-soft);margin-bottom:18px}
+  .about-grid p strong{color:var(--ink)}
+  .facts{border:1px solid var(--line);background:#fff;padding:28px}
+  .facts h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .fact:last-child{border-bottom:none}
+  .fact dt{color:var(--ink-soft);font-family:var(--mono);font-size:12.5px}
+  .fact dd{font-weight:500;text-align:right}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  a.proj{text-decoration:none;color:inherit}
+  .proj{background:var(--paper);padding:32px;display:flex;flex-direction:column;gap:14px;transition:background .25s}
+  .proj:hover{background:#fff}
+  .proj-top{display:flex;justify-content:space-between;align-items:center}
+  .proj-id{font-family:var(--mono);font-size:12px;color:var(--red)}
+  .proj-arrow{font-family:var(--mono);font-size:14px;color:var(--ink-soft);transition:.2s}
+  .proj:hover .proj-arrow{color:var(--red);transform:translate(2px,-2px)}
+  .proj h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+  .proj p{font-size:15px;color:var(--ink-soft)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--ink-soft);border:1px solid var(--line);padding:4px 10px;background:var(--paper-alt)}
+  section.alt .proj{background:var(--paper-alt)}
+  section.alt .proj:hover{background:#fff}
+  section.alt .tag{background:#fff}
+  @media(max-width:720px){.proj-grid{grid-template-columns:1fr}}
+
+  /* ---------- featured project (with photos) ---------- */
+  .proj.featured{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:36px;padding:40px}
+  .proj.featured .proj-body{display:flex;flex-direction:column;gap:14px}
+  .proj-media{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+  .proj-media a{display:block;border:1px solid var(--line);background:#fff;overflow:hidden}
+  .proj-media img{display:block;width:100%;height:auto;transition:transform .35s ease}
+  .proj-media a:hover img, a.proj:hover .proj-media img{transform:scale(1.03)}
+  .proj-media .wide{grid-column:1/-1}
+  .proj-media video{display:block;width:100%;border:1px solid var(--line);background:#000}
+  .proj-media .vid-label{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+  .proj-points{list-style:none;display:flex;flex-direction:column;gap:7px;margin:2px 0 4px}
+  .proj-points li{position:relative;padding-left:15px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.5}
+  .proj-points li::before{content:"▸";position:absolute;left:0;color:var(--red)}
+  .proj.wide-card{grid-column:1/-1;border-left:3px solid var(--red);background:#fff}
+  .proj-intro{font-size:16px;color:var(--ink-soft);max-width:74ch;margin:-26px 0 40px}
+  .proj-caption{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:8px;letter-spacing:.04em}
+
+  /* ---------- clickable GitHub card (whole card → repo, image → lightbox) ---------- */
+  .gcard{position:relative}
+  .gcard .proj-title a{color:inherit;text-decoration:none}
+  .gcard .proj-title::after{content:"";position:absolute;inset:0;z-index:1}
+  .gcard .proj-top{position:relative;z-index:3}
+  .gcard .proj-caption{position:relative;z-index:3}
+  .gcard .proj-caption a{color:var(--red);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  .gcard .proj-caption a:hover{border-bottom-color:var(--red)}
+  .gcard .proj-media{position:relative;z-index:2}
+  .proj-media .zoom{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;overflow:hidden;cursor:zoom-in;position:relative;line-height:0}
+  .proj-media .zoom img{display:block;width:100%;height:auto;transition:transform .35s ease}
+  .proj-media .zoom::after{content:"⤢ zoom";position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:10.5px;line-height:1;padding:6px 8px;color:#fff;background:rgba(17,17,17,.65);opacity:0;transition:opacity .2s;letter-spacing:.06em}
+  .proj-media .zoom:hover::after,.proj-media .zoom:focus-visible::after{opacity:1}
+  .proj-media .zoom:hover img{transform:scale(1.03)}
+  .proj-media .zoom:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+  /* ---------- image lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:5vh 5vw;background:rgba(10,10,10,.88)}
+  .lb.on{display:flex}
+  .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:94vw;max-height:90vh}
+  .lb img{max-width:100%;max-height:82vh;width:auto;height:auto;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .lb figcaption{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72);letter-spacing:.03em;text-align:center;max-width:72ch;line-height:1.6}
+  .lb-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .lb-close:hover{background:rgba(255,255,255,.14)}
+  body.lb-open{overflow:hidden}
+  @media(max-width:820px){.proj.featured{grid-template-columns:1fr;padding:32px}}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .skill-cat{background:var(--paper);padding:28px}
+  .skill-cat h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+  .skill-cat ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .skill-cat li{font-size:14px;background:var(--paper-alt);border:1px solid var(--line);padding:5px 12px}
+  @media(max-width:720px){.skills-grid{grid-template-columns:1fr}}
+
+  /* ---------- experience ---------- */
+  .timeline{display:flex;flex-direction:column}
+  .job{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:none}
+  .job-when{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);padding-top:4px}
+  .job h3{font-size:18px;font-weight:600}
+  .job h3 span{color:var(--ink-soft);font-weight:400}
+  .job p{margin-top:8px;font-size:15px;color:var(--ink-soft);max-width:62ch}
+  .job .tag-inline{font-family:var(--mono);font-size:11px;color:var(--red)}
+  @media(max-width:640px){.job{grid-template-columns:1fr;gap:6px}}
+
+  /* ---------- contact ---------- */
+  #contact{background:var(--ink);color:#f5f5f5;border-bottom:none}
+  #contact h2{color:#fff}
+  #contact .kicker{color:#ff8fa0}
+  #contact .kicker::before{background:#ff8fa0}
+  .contact-cta{font-size:clamp(22px,3.2vw,30px);max-width:28ch;font-weight:600;line-height:1.3}
+  .contact-links{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px}
+  .contact-links a{font-family:var(--mono);font-size:13.5px;color:#f5f5f5;text-decoration:none;border:1px solid #3a3a3a;padding:12px 22px;transition:.2s}
+  .contact-links a:hover{border-color:var(--red);background:var(--red);color:#fff}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#888;padding:26px 0;border-top:1px solid #333}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:12px}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="wrap nav-inner">
+    <!-- your name -->
+    <a class="nav-name" href="#top" data-i18n="k148">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li class="hide-sm" data-i18n="k149"><a href="#about">01 about</a></li>
+      <li class="hide-sm" data-i18n="k150"><a href="#projects">02 projects</a></li>
+      <li class="hide-sm" data-i18n="k151"><a href="#skills">03 skills</a></li>
+      <li class="hide-sm" data-i18n="k152"><a href="#experience">04 experience</a></li>
+      <li data-i18n="k153"><a class="nav-cta" href="#contact">contact →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="top">
+  <!-- decorative grid, pure SVG -->
+  <svg class="hero-grid-bg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M0 100h400M0 200h400M0 300h400M100 0v400M200 0v400M300 0v400" stroke="#e9e9e9" stroke-width="1"/>
+    <circle cx="300" cy="100" r="60" stroke="#A31F34" stroke-width="1.5" opacity=".35"/>
+    <path d="M200 300l100-100" stroke="#A31F34" stroke-width="1.5" opacity=".35"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker reveal">Software Engineer — Backend · ML Systems</div>
+    <!-- headline -->
+    <h1 class="reveal" data-i18n="k154">I build software that <em>ships</em> — and robots that draw.</h1>
+    <!-- one-liner -->
+    <p class="hero-sub reveal" data-i18n="k155">Backend and ML engineer in Python: FastAPI services, RAG pipelines, and
+      quantization tooling that gets LLMs onto edge hardware. On the side, I put that software on metal —
+      motion control and vision for a 6-axis AR4 arm.</p>
+    <div class="hero-meta reveal">
+      <span data-i18n="k156">📍&nbsp; China</span>
+      <a href="https://github.com/OneM1" target="_blank" rel="noopener" data-i18n="k157">github.com/OneM1</a>
+      <a href="mailto:15d-b429vukult@dingtalk.com" data-i18n="k158">15d-b429vukult@dingtalk.com</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num" data-i18n="k159">01</span><h2 data-i18n="k160">About</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <!-- bio -->
+        <p data-i18n="k161">I'm a software engineer who likes systems where the hard part is making things agree —
+          <strong>API contracts, data schemas, model outputs, and the interfaces between them</strong>.
+          I build with Python and FastAPI on the backend, Vue and React on the front, and spend most of
+          my time in ML pipelines: quantization for edge deployment, retrieval-augmented generation,
+          and computer vision.</p>
+        <p data-i18n="k162">The robotics line on this page started the same way — I wanted to see my software move atoms,
+          not just bits. That turned into G-code motion pipelines, an industrial camera bring-up, and a
+          fine-tuned YOLO detector on a 6-axis AR4 arm. I've since assembled a servo-driven gripper for it
+          (DS3225 high-torque servo, gear-driven jaws) — mechanically complete and ready for wrist-flange
+          mounting and grasp testing. Around the same hardware I built an exam-solver that reads a paper
+          sheet with a camera and lets an LLM answer and grade it, and a voice assistant that runs entirely
+          on a Raspberry Pi. Next: wiring the gripper into the YOLO detections for real pick-and-place.</p>
+        <p data-i18n="k163">Currently looking for <strong>backend / ML engineering roles</strong> where I can own systems end-to-end.</p>
+      </div>
+      <div class="facts reveal">
+        <h3 data-i18n="k164">Quick facts</h3>
+        <dl>
+          <div class="fact"><dt>focus</dt><dd>Backend · ML systems</dd></div>
+          <div class="fact"><dt>core stack</dt><dd>Python · FastAPI · Postgres</dd></div>
+          <div class="fact"><dt>ml work</dt><dd>RAG · quantization · YOLO · voice agents</dd></div>
+          <div class="fact"><dt>side track</dt><dd>AR4 robotics &amp; vision</dd></div>
+          <div class="fact"><dt>status</dt><dd>Open to backend / ML roles</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num" data-i18n="k165">02</span><h2 data-i18n="k166">Selected Projects</h2></div>
+    <p class="proj-intro reveal" data-i18n="k167">Software first — backend, ML systems and applied AI. The robotics line below is where that software meets hardware.</p>
+    <div class="proj-grid">
+
+      <!-- ================= P-01 · TSSQ ================= -->
+      <div class="proj featured reveal gcard">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id" data-i18n="k168">P-01</span>
+            <a class="proj-arrow" href="https://github.com/OneM1/TSSQ" target="_blank" rel="noopener" aria-label="TSSQ on GitHub">↗</a></div>
+          <h3 class="proj-title" data-i18n="k169"><a href="https://github.com/OneM1/TSSQ" target="_blank" rel="noopener">TSSQ — Task-Specific Sensitivity Quantization</a></h3>
+          <p data-i18n="k170">A framework for edge deployment of LLMs. Instead of one uniform bit-width, TSSQ profiles how much
+            task accuracy each transformer layer loses at each precision, then a greedy allocator spends the
+            bit budget where it actually buys accuracy — and exports the mixed-precision model to GGUF, ONNX
+            or TFLite for the target device.</p>
+          <ul class="proj-points">
+            <li data-i18n="k171">per-layer precision allocation driven by real task-loss profiling</li>
+            <li data-i18n="k172">GPT-2 @ 3.3 avg bits ≈ 103 MB vs 498 MB FP16 — a ~5× memory cut</li>
+            <li data-i18n="k173">CLI pipeline: profiler → allocator → quantizer → hardware-aware export</li>
+          </ul>
+          <p class="proj-caption" data-i18n="k174">▸ pipeline overview alongside</p>
+          <div class="tags"><span class="tag" data-i18n="k175">Python</span><span class="tag" data-i18n="k176">PyTorch</span><span class="tag" data-i18n="k177">Quantization</span><span class="tag" data-i18n="k178">GGUF / ONNX</span><span class="tag" data-i18n="k179">ML systems</span></div>
+        </div>
+        <div class="proj-media">
+          <button class="zoom wide" type="button"
+                  data-full="assets/projects/tssq-pipeline.svg"
+                  data-caption="TSSQ pipeline — task data feeds the sensitivity profiler, the greedy allocator spends the bit budget, and the quantized model is exported to GGUF, ONNX or TFLite."
+                  aria-label="Enlarge TSSQ pipeline diagram">
+            <img class="wide" src="assets/projects/tssq-pipeline.svg" alt="TSSQ pipeline: task data feeds the sensitivity profiler, the greedy bit allocator spends the bit budget, and the quantized model is exported to GGUF, ONNX or TFLite">
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= P-02 · SHIPPER ================= -->
+      <div class="proj featured reveal gcard">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id" data-i18n="k180">P-02</span>
+            <a class="proj-arrow" href="https://github.com/OneM1/shipper" target="_blank" rel="noopener" aria-label="Shipper on GitHub">↗</a></div>
+          <h3 class="proj-title" data-i18n="k181"><a href="https://github.com/OneM1/shipper" target="_blank" rel="noopener">Shipper — Document Compliance Checker</a></h3>
+          <p data-i18n="k182">FastAPI + React service that catches export-documentation errors before shipments leave port.
+            Upload an invoice and packing list; OCR + LLM extraction pulls the key fields, a Pydantic v2
+            validation engine checks HS codes, values and consignee data, cross-document rules enforce
+            consistency — and a bilingual (CN/EN) PDF report tells you exactly what to fix.</p>
+          <ul class="proj-points">
+            <li data-i18n="k183">FastAPI backend · React 18 + TypeScript + Tailwind frontend</li>
+            <li data-i18n="k184">8 validation rules incl. invoice ↔ packing-list cross-checks</li>
+            <li data-i18n="k185">professional PDF reports generated with ReportLab</li>
+          </ul>
+          <p class="proj-caption" data-i18n="k186">▸ upload &amp; check UI alongside</p>
+          <div class="tags"><span class="tag" data-i18n="k187">FastAPI</span><span class="tag" data-i18n="k188">React</span><span class="tag" data-i18n="k189">TypeScript</span><span class="tag" data-i18n="k190">OCR / LLM</span><span class="tag" data-i18n="k191">Pydantic v2</span></div>
+        </div>
+        <div class="proj-media">
+          <button class="zoom wide" type="button"
+                  data-full="assets/projects/shipper-dashboard.jpg"
+                  data-caption="Shipper Lite — upload a commercial invoice and packing list, then run compliance checks and export a bilingual PDF report."
+                  aria-label="Enlarge Shipper dashboard screenshot">
+            <img class="wide" src="assets/projects/shipper-dashboard.jpg" alt="Shipper Lite upload UI for commercial invoice and packing list compliance checking">
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= P-03 · KNOWLEDGE AI ================= -->
+      <a class="proj reveal" href="https://github.com/OneM1/knowledge-ai-rag" target="_blank" rel="noopener">
+        <div class="proj-top"><span class="proj-id">P-03</span><span class="proj-arrow">↗</span></div>
+        <h3>Knowledge AI — RAG Over Private Documents</h3>
+        <p>Retrieval-augmented generation over your own files: PDF, DOCX, CSV and Excel ingested into a
+          Pinecone vector store, HuggingFace embeddings, Gemini for grounded answers — with source
+          attribution on every response so claims are checkable.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pinecone</span><span class="tag">Gemini</span><span class="tag">HuggingFace</span><span class="tag">Streamlit</span></div>
+      </a>
+
+      <!-- ================= P-04 · FASTAPI BLOG ================= -->
+      <a class="proj reveal" href="https://github.com/OneM1/Fastapi" target="_blank" rel="noopener">
+        <div class="proj-top"><span class="proj-id">P-04</span><span class="proj-arrow">↗</span></div>
+        <h3>Full-Stack Blog — FastAPI + Vue 3</h3>
+        <p>Complete blog platform: JWT auth with bcrypt hashing, SQLModel ORM on PostgreSQL, Alembic
+          migrations, users / posts / voting REST API with pagination and search — plus a Vue 3
+          Composition-API frontend speaking to it over Axios.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLModel</span><span class="tag">JWT</span><span class="tag">Vue 3</span></div>
+      </a>
+      <!-- ★ REAL PROJECT — Whiteboard Drawing Robot (AR4). Full gallery + demo video on the project page. -->
+      <a class="proj featured reveal" href="projects/whiteboard-drawing-robot.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-05</span><span class="proj-arrow">↗</span></div>
+          <h3>Whiteboard Drawing Robot — AR4</h3>
+          <p>End-to-end robotic art pipeline on an Annin Robotics AR4: SVG artwork → jscut CAM toolpaths →
+            G-code → 6-axis motion control with a marker end-effector. The arm autonomously draws portraits,
+            cartoons, and text on a whiteboard — turning an image into clean strokes on paper.</p>
+          <p class="proj-caption">▸ 4 photos + demo video on the project page →</p>
+          <div class="tags"><span class="tag">Robotics</span><span class="tag">AR4</span><span class="tag">G-code</span><span class="tag">jscut</span><span class="tag">Kinematics</span></div>
+        </div>
+        <div class="proj-media" id="ar4-gallery">
+          <img src="assets/robotics/ar4-photo-1.jpg" alt="AR4 arm drawing on whiteboard — photo 1" loading="lazy">
+          <img src="assets/robotics/ar4-photo-2.jpg" alt="AR4 arm drawing on whiteboard — photo 2" loading="lazy">
+          <img src="assets/robotics/ar4-photo-3.jpg" alt="AR4 arm drawing on whiteboard — photo 3" loading="lazy">
+          <img src="assets/robotics/ar4-photo-4.jpg" alt="AR4 arm drawing on whiteboard — photo 4" loading="lazy">
+        </div>
+      </a>
+      <!-- ================= P-06 · PEN PLOTTER + TIC-TAC-TOE ================= -->
+      <a class="proj featured reveal" href="projects/pen-plotter-tictactoe.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-06</span><span class="proj-arrow">↗</span></div>
+          <h3>Pen Plotter — Drawing Machine &amp; Tic-Tac-Toe Opponent</h3>
+          <p>Took the same G-code toolchain that drives the AR4 and pointed it at a desktop pen plotter:
+            laptop → serial → stepper motion. Wrote a generator that turns text, logos and vector shapes into
+            toolpaths — then pushed it further: feed it any photo and it converts the image into pen strokes
+            and plots full portraits and scenes in ink. And built a game on top of it all. The latest version
+            drops the terminal entirely: you draw your move by hand on the paper board, a camera reads the
+            board and the vision pipeline recognises the mark, and the machine replies by plotting its own
+            move in ink.</p>
+          <ul class="proj-points">
+            <li>photo → stippled pen-art: portraits and scenes plotted stroke by stroke in ink</li>
+            <li>no keyboard: hand-drawn move → camera + corner detection → recognised board state</li>
+            <li>win / block / center-corner heuristic — it beats careless play</li>
+            <li>game state, vision, AI and plotting toolpaths in one Python program</li>
+          </ul>
+          <p class="proj-caption">▸ portrait drawing video + ink drawings alongside · full gallery on the project page →</p>
+          <div class="tags"><span class="tag">G-code</span><span class="tag">Stepper motion</span><span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">Game AI</span><span class="tag">Pen plotter</span></div>
+        </div>
+        <div class="proj-media">
+          <video class="wide" controls preload="metadata" playsinline poster="assets/projects/plotter-portrait-poster.jpg" src="assets/projects/plotter-portrait-demo.mp4"></video>
+          <img src="assets/projects/plotter-portrait-drawn.jpg" alt="Pen plotter portrait — a face drawn in ink on paper from a photo" loading="lazy">
+          <img src="assets/projects/plotter-scene-drawn.png" alt="Pen plotter drawing of a castle scene converted from a photo" loading="lazy">
+          <img src="assets/projects/plotter-machine.png" alt="Pen plotter with pen mounted over paper on the bed" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-07 · VISION → DATASET → YOLO ================= -->
+      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-07</span><span class="proj-arrow">↗</span></div>
+          <h3>6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO</h3>
+          <p>Started with bring-up: an industrial Dahua A5131MG75 GigE camera on the AR4 cell — tuned in
+            MVViewer, then a live-preview app written directly on the camera SDK, with a 7 fps → 60+ fps fix
+            by moving to a direct Ethernet link. The pretrained YOLO only knew its own classes, so I built
+            the dataset it was missing: six lab-part classes, 100+ images each, annotated in Roboflow — then
+            fine-tuned YOLO on them and re-tested live.</p>
+          <ul class="proj-points">
+            <li>camera: mono 1280×1024 · own SDK preview app · 60+ fps after the cabling fix</li>
+            <li>6 classes · 100+ images per class · Roboflow annotation</li>
+            <li>live detections at 0.93–0.98 confidence after fine-tuning</li>
+          </ul>
+          <p class="proj-caption">▸ camera bring-up, annotation, training &amp; detections — full story on the project page →</p>
+          <div class="tags"><span class="tag">GigE Vision</span><span class="tag">Dahua SDK</span><span class="tag">YOLO</span><span class="tag">Roboflow</span><span class="tag">Python</span></div>
+        </div>
+        <div class="proj-media">
+          <img src="assets/projects/yolo-detect-four-objects.png" alt="Live YOLO frame detecting four objects at once — transistor, resistor, tiny breadboard and ultrasonic sensor" loading="lazy">
+          <img src="assets/projects/roboflow-annotation.png" alt="Roboflow annotation view with an ultrasonic sensor outlined as a polygon" loading="lazy">
+          <img src="assets/projects/yolo-training-curves.png" alt="Training and validation box / class loss curves" loading="lazy">
+          <img src="assets/projects/yolo-detect-breadboard.png" alt="Fine-tuned model detecting a tiny breadboard at 0.98 confidence" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-08 · EXAM SOLVER ================= -->
+      <a class="proj featured reveal" href="projects/exam-solver.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-08</span><span class="proj-arrow">↗</span></div>
+          <h3>Exam Solver — Camera-to-LLM Answering &amp; Grading</h3>
+          <p>A program that sits between a paper exam and an LLM. Point a camera at an exam sheet on the desk,
+            hit scan, and the picture goes to Kimi: OCR reads the questions, the model works out the solutions,
+            and the run produces an annotated exam preview, a structured exam plan (JSON) and a solve report.
+            Flip to grading mode, put in an answered sheet, and it checks every question like a teacher —
+            marking the paper and returning score, grade and a full report.</p>
+          <ul class="proj-points">
+            <li>scan mode: camera capture → Kimi OCR → solved sheet + exam plan JSON + report</li>
+            <li>grade mode: checks answers question by question → marked sheet, score, letter grade, report</li>
+            <li>demo run graded an algorithms quiz at 10/10 · 100% · grade A</li>
+            <li>in progress: wiring the solver to the pen plotter so it writes answers onto the physical sheet</li>
+          </ul>
+          <p class="proj-caption">▸ camera view + graded sheet alongside · full story on the project page →</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LLM (Kimi)</span><span class="tag">OCR</span><span class="tag">Computer vision</span><span class="tag">GUI</span></div>
+        </div>
+        <div class="proj-media">
+          <img src="assets/projects/exam-camera-view.png" alt="Camera view of an algorithms exam sheet on a clipboard, ready to scan" loading="lazy">
+          <img src="assets/projects/exam-graded-sheet.png" alt="The same exam sheet after grading — marked with a 100% score like a teacher would" loading="lazy">
+          <img src="assets/projects/exam-grade-output.png" alt="Grading output: total 10.0/10.0, grade A, with marked PNG, markdown report and JSON" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-09 · RASPBERRY PI VOICE ASSISTANT ================= -->
+      <a class="proj wide-card reveal" href="projects/voice-assistant.html">
+        <div class="proj-top"><span class="proj-id">P-09</span><span class="proj-arrow">↗</span></div>
+        <h3>Raspberry Pi Voice Assistant — Kimi Speech Loop</h3>
+        <p>A voice agent that runs entirely on a Raspberry Pi: a USB camera microphone captures speech, the
+          Pi transcribes it, sends the text to the Kimi LLM (kimi-k2.6) for understanding and response
+          generation, and speaks the answer back through a speaker — the full speech-to-LLM-to-speech loop on
+          real edge hardware, in a terminal interface with live listening / transcribing / thinking status
+          indicators.</p>
+        <ul class="proj-points">
+          <li>full loop verified end-to-end on the Pi: mic → transcription → Kimi LLM → spoken reply</li>
+          <li>press-to-talk (V), clear chat (C), quit (Q) controls · live status per state</li>
+          <li>next: lower latency, hands-free wake-word mode, purpose-built apps on top of the agent</li>
+        </ul>
+        <p class="proj-caption">▸ a real session on the Pi — voice in, spoken answer out · loop diagram and full story on the project page →</p>
+        <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Kimi LLM (kimi-k2.6)</span><span class="tag">ASR / TTS</span><span class="tag">Edge</span></div>
+        <img src="assets/projects/pi-voice-terminal.png" alt="The voice assistant running in a terminal on the Raspberry Pi: NEO banner, status bar showing mic ready, Kimi k2.6 and speaker, and a spoken exchange about parallel vs sequential processing and quantization" loading="lazy" style="width:100%;height:auto;margin-top:22px;border:1px solid var(--line);background:#111">
+      </a>
+
+      <!-- ================= P-10 · AR4 SERVO GRIPPER ================= -->
+      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-10</span><span class="proj-arrow">↗</span></div>
+          <h3>AR4 Servo Gripper — Printed End-Effector for Pick-and-Place</h3>
+          <p>The end effector that will turn YOLO detections into actual grasps. 3D-printed parts assembled
+            around a DS3225 high-torque digital servo secured in the printed base housing with machine
+            screws, driving a gear-driven jaw mechanism — the same arm that saw the parts now gets to hold
+            them. Grip tested and working; mechanically complete and ready for the AR4 wrist flange.</p>
+          <ul class="proj-points">
+            <li>3D-printed housing + gear-driven jaws, driven by a DS3225 high-torque servo</li>
+            <li>assembled with machine screws · grip mechanism verified working</li>
+            <li>next: wrist-flange mounting → open/close angle calibration → grasp testing on the six lab-part classes</li>
+          </ul>
+          <p class="proj-caption">▸ printed parts + assembled gripper alongside · full vision pipeline on the project page →</p>
+          <div class="tags"><span class="tag">3D printing (PETG)</span><span class="tag">Servo control</span><span class="tag">AR4</span><span class="tag">End-effector design</span><span class="tag">Python</span></div>
+        </div>
+        <div class="proj-media">
+          <img src="assets/projects/gripper-printed-parts.png" alt="3D-printed gripper components — base, carriage, center bar, gear and jaws in PETG" loading="lazy">
+          <img src="assets/projects/gripper-ar4-assembled.png" alt="Servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num" data-i18n="k192">03</span><h2 data-i18n="k193">Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <h3 data-i18n="k194">Languages</h3>
+        <ul><li data-i18n="k195">Python</li><li>C</li><li data-i18n="k196">TypeScript</li><li data-i18n="k197">JavaScript</li><li data-i18n="k198">SQL</li><li data-i18n="k199">G-code</li></ul>
+      </div>
+      <div class="skill-cat reveal">
+        <h3 data-i18n="k200">Backend &amp; Frontend</h3>
+        <ul><li data-i18n="k201">FastAPI</li><li data-i18n="k202">SQLModel</li><li data-i18n="k203">PostgreSQL</li><li data-i18n="k204">Alembic</li><li data-i18n="k205">JWT auth</li><li data-i18n="k206">Vue 3</li><li data-i18n="k207">React</li><li data-i18n="k208">Tailwind</li><li data-i18n="k209">Streamlit</li></ul>
+      </div>
+      <div class="skill-cat reveal">
+        <h3 data-i18n="k210">ML · Vision · Robotics</h3>
+        <ul><li data-i18n="k211">PyTorch</li><li data-i18n="k212">YOLO (fine-tune + deploy)</li><li data-i18n="k213">OpenCV</li><li data-i18n="k214">RAG · Pinecone</li><li data-i18n="k215">Gemini API</li><li data-i18n="k216">Kimi API</li><li data-i18n="k217">HuggingFace</li><li data-i18n="k218">AR4 motion</li><li data-i18n="k219">RoboDK</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num" data-i18n="k220">04</span><h2 data-i18n="k221">Experience</h2></div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-when">2026 — Present</div>
+        <div>
+          <h3 data-i18n="k222">Independent Software Projects <span>· open source</span></h3>
+          <span class="tag-inline" data-i18n="k223">backend · ml · applied ai</span>
+          <p data-i18n="k224">Built TSSQ, an LLM quantization framework with task-aware per-layer bit allocation; Shipper, a
+            FastAPI + React document-compliance checker with OCR/LLM extraction and bilingual PDF reports;
+            Knowledge AI, a RAG system over private documents with source attribution; and a full-stack
+            FastAPI + Vue 3 blog platform. All open source at github.com/OneM1.</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="job-when">Oct 2026 — Present</div>
+        <div>
+          <h3 data-i18n="k225">Robotics &amp; Computer Vision <span>· AR4 platform — side track</span></h3>
+          <span class="tag-inline" data-i18n="k226">cv · dataset · motion · llm apps</span>
+          <p data-i18n="k227">Industrial GigE camera bring-up including a custom SDK preview app; six-class lab-parts dataset
+            (100+ annotated images per class) and fine-tuned YOLO detecting live at 0.93–0.98 confidence.
+            G-code motion pipelines on the same platform: the arm draws on a whiteboard, a pen plotter turns
+            photos into stippled ink portraits and plays tic-tac-toe against hand-drawn moves read by a camera.
+            On the software side, an exam solver that scans a paper sheet with a camera and lets the Kimi LLM
+            answer it — then grades answered sheets like a teacher, marks and all — now being wired to the
+            pen plotter to write its answers onto the physical sheet. And a Kimi-powered voice assistant
+            running end-to-end on a Raspberry Pi: microphone → transcription → LLM → spoken reply. On the
+            hardware side, a servo-driven gripper (DS3225, gear-driven jaws) assembled and mechanically
+            complete, awaiting wrist-flange mounting and grasp testing for pick-and-place.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker reveal">05 — Contact</div>
+    <p class="contact-cta reveal" data-i18n="k228">Backend and ML roles — or anything where software has to meet the physical world. Let's talk.</p>
+    <div class="contact-links reveal">
+      <a href="https://github.com/OneM1" target="_blank" rel="noopener" data-i18n="k229">github.com/OneM1 ↗</a>
+      <a href="mailto:15d-b429vukult@dingtalk.com" data-i18n="k230">15d-b429vukult@dingtalk.com</a>
+      <a href="assets/Mouad-El-Hourre-Resume.pdf?v=20261203b" download data-i18n="k231">Download résumé ↓</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k232">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k233">Design: grid-first · set in Space Grotesk &amp; JetBrains Mono</span>
+  </div>
+</footer>
+
+<!-- image lightbox -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" type="button" aria-label="Close preview">×</button>
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<script>
+  // scroll-reveal — adds .in when elements enter the viewport
+  // threshold stays 0 (a ratio can never be met by blocks taller than the viewport),
+  // and a scroll sweep backs up the observer so nothing stays hidden at page bottom
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => {
+    if (el.classList.contains('in')) return;
+    el.style.transitionDelay = (el.dataset.d||0)+'ms';
+    el.classList.add('in');
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
+  };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+
+  // image lightbox — clicking a project screenshot zooms it instead of leaving the page
+  (function(){
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lb-img');
+    const cap = document.getElementById('lb-cap');
+    const closeBtn = lb.querySelector('.lb-close');
+    let lastFocus = null;
+
+    function open(btn){
+      lastFocus = btn;
+      img.src = btn.dataset.full || btn.querySelector('img').src;
+      img.alt = btn.querySelector('img').alt;
+      cap.textContent = btn.dataset.caption || '';
+      lb.classList.add('on');
+      document.body.classList.add('lb-open');
+      closeBtn.focus();
+    }
+    function close(){
+      lb.classList.remove('on');
+      document.body.classList.remove('lb-open');
+      img.src = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('.zoom');
+      if (btn){ e.preventDefault(); open(btn); }
+    });
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', function(e){ if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+  })();
+</script>
+<script src="assets/i18n.js"></script>
+</body>
+</html>

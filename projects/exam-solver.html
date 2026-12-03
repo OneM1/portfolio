@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k001">P-08 · Exam Solver — Camera-to-LLM Answering &amp; Grading — Mouad</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="A program that scans a paper exam sheet with a camera, sends it to the Kimi LLM to read and solve the questions — then grades answered sheets like a teacher, marks and all.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topline"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html" data-i18n="k002">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li data-i18n="k003"><a class="nav-cta" href="../index.html#projects">← all projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="proj-page">
+  <div class="wrap">
+    <div class="kicker reveal">P-08 — Computer Vision · OCR · LLM</div>
+    <h1 class="proj-title reveal" data-i18n="k004">Exam Solver — Camera-to-LLM Answering &amp; Grading</h1>
+    <p class="proj-sub reveal" data-i18n="k005">A program that sits between a paper exam and an LLM: a camera looks at the
+      sheet on the desk, the Kimi model reads the questions and works out the answers — and a grading mode
+      checks an answered sheet like a teacher would, marks and grade included.</p>
+    <div class="page-tags reveal">
+      <span class="tag" data-i18n="k006">Python</span><span class="tag" data-i18n="k007">LLM (Kimi)</span><span class="tag" data-i18n="k008">OCR</span><span class="tag" data-i18n="k009">Computer vision</span><span class="tag" data-i18n="k010">GUI</span>
+    </div>
+
+    <h2 class="reveal" data-i18n="k011"><span class="step">01</span> Scan: from paper to solved exam</h2>
+    <p class="reveal" data-i18n="k012">The sheet stays on the desk — clipped to a board under the laptop's camera. The user
+      clicks <strong>scan</strong>, the app captures the picture and feeds it to the LLM
+      (<strong>Kimi</strong>). The model uses OCR to detect the text and the questions, reasons through each
+      one, and the run produces three artifacts: <code>exam_preview.png</code> — the sheet image with the
+      answers on it — plus <code>exam_plan.json</code>, a structured plan of the detected questions, and an
+      exam solve report summarising every answer.</p>
+    <ul class="proj-points reveal">
+      <li data-i18n="k013">camera capture → Kimi OCR → question detection → solved answers</li>
+      <li data-i18n="k014">outputs: annotated exam preview (PNG) · exam plan (JSON) · solve report</li>
+      <li data-i18n="k015">works on real photographed sheets — rotation, shadows and all</li>
+    </ul>
+
+    <h2 class="reveal" data-i18n="k016"><span class="step">02</span> Grade: the teacher mode</h2>
+    <p class="reveal" data-i18n="k017">The same program doubles as a grader. Put an answered sheet under the camera and click
+      <strong>grade sheet</strong>: the model checks the questions against the answers one by one, and the run
+      returns a marked sheet (<code>exam_grade_marked.png</code>), a markdown report
+      (<code>exam_grade_report.md</code>) and the raw result data (<code>exam_grade.json</code>) — with a
+      total score and a letter grade. In the demo run below it graded an algorithms quiz at
+      <strong>10.0 / 10.0 · 100% · grade A</strong>, ticks and corrections written right on the paper.</p>
+
+    <h2 class="reveal" data-i18n="k018"><span class="step">03</span> Gallery</h2>
+    <div class="gallery reveal">
+      <a href="../assets/projects/exam-camera-view.png" target="_blank"><img src="../assets/projects/exam-camera-view.png" alt="Camera view of an algorithms exam sheet on a clipboard, ready to scan" loading="lazy"></a>
+      <a href="../assets/projects/exam-grade-output.png" target="_blank"><img src="../assets/projects/exam-grade-output.png" alt="Grading output: total 10.0/10.0, grade A, with marked PNG, markdown report and JSON" loading="lazy"></a>
+      <a href="../assets/projects/exam-graded-sheet.png" target="_blank"><img src="../assets/projects/exam-graded-sheet.png" alt="The exam sheet after grading — marked with a 100% score, ticks and corrections" loading="lazy"></a>
+    </div>
+    <p class="gallery-caption" data-i18n="k019">▸ click any photo to view full-size · sheet shown is an algorithms quiz (heap build, magical lineage, radix sort)</p>
+
+    <div class="pager reveal">
+      <a href="yolo-lab-parts.html" data-i18n="k020">← prev · Lab-Parts Dataset &amp; YOLO</a>
+      <a class="back" href="../index.html#projects" data-i18n="k021">back to all projects</a>
+      <a href="pen-plotter-tictactoe.html" data-i18n="k022">next · Pen Plotter &amp; Tic-Tac-Toe →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k023">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k024">P-05 — P-08</span>
+  </div>
+</footer>
+
+<script>
+  /* reveal-on-scroll. Two rules learned the hard way:
+     1) threshold must be 0 — a ratio threshold can never be met by a block taller than
+        the viewport (long photo galleries), leaving it stuck at opacity:0 forever;
+     2) no negative bottom rootMargin, and a scroll sweep on top of the observer, so
+        short blocks at the very bottom of the page still reveal. */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  // safety net: catches anything the observer skips during very fast scrolling
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
+  };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+</script>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

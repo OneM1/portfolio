@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k058">P-09 · Raspberry Pi Voice Assistant — Mouad</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="A voice assistant running entirely on a Raspberry Pi: microphone → speech transcription → Kimi LLM → spoken reply, with press-to-talk controls and live state indicators.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topline"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html" data-i18n="k059">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li data-i18n="k060"><a class="nav-cta" href="../index.html#projects">← all projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="proj-page">
+  <div class="wrap">
+    <div class="kicker reveal">P-09 — Edge · Speech · LLM</div>
+    <h1 class="proj-title reveal" data-i18n="k061">Raspberry Pi Voice Assistant — Kimi Speech Loop</h1>
+    <p class="proj-sub reveal" data-i18n="k062">A voice agent that runs entirely on a Raspberry Pi. You press a key, talk, and the
+      answer comes back out loud: the Pi captures your speech, transcribes it, asks the Kimi LLM, and speaks the
+      reply through its speaker. No laptop, no cloud dashboard — the whole loop lives on the board.</p>
+    <div class="page-tags reveal">
+      <span class="tag" data-i18n="k063">Raspberry Pi</span><span class="tag" data-i18n="k064">Python</span><span class="tag" data-i18n="k065">Kimi LLM (kimi-k2.6)</span><span class="tag" data-i18n="k066">ASR / TTS</span><span class="tag" data-i18n="k067">Edge</span>
+    </div>
+
+    <h2 class="reveal" data-i18n="k068"><span class="step">01</span> Hardware &amp; stack</h2>
+    <p class="reveal" data-i18n="k069">The setup is deliberately plain: a Raspberry Pi, and a USB camera whose built-in microphone
+      and speaker act as the audio front end. The assistant runs as a terminal application directly on the Pi —
+      no GUI, no remote server — with <strong>Kimi (kimi-k2.6)</strong> behind it for natural-language
+      understanding and response generation. The terminal owns the whole interaction: it shows what the agent is
+      doing at each moment and takes input from three keys.</p>
+    <ul class="proj-points reveal">
+      <li data-i18n="k070">Raspberry Pi as the only computer in the loop — capture, inference call and playback</li>
+      <li data-i18n="k071">USB camera mic + speaker as the audio front end</li>
+      <li data-i18n="k072">Kimi k2.6 for understanding and answer generation</li>
+      <li data-i18n="k073">terminal UI with live state indicators: listening · transcribing · thinking · speaking</li>
+    </ul>
+
+    <h2 class="reveal" data-i18n="k074"><span class="step">02</span> The voice loop</h2>
+    <p class="reveal" data-i18n="k075">The loop is four stages, and each one reports its state so you always know where the agent
+      is: <strong>listen</strong> (microphone captures the question) → <strong>transcribe</strong> (speech becomes
+      text, on the Pi) → <strong>reason</strong> (the transcript goes to Kimi, which answers using the
+      conversation context) → <strong>speak</strong> (the reply is synthesised and played through the speaker).
+      Controls are keyboard-only and minimal: <strong>V</strong> to talk, <strong>C</strong> to clear the chat,
+      <strong>Q</strong> to quit.</p>
+    <p class="reveal" data-i18n="k076">It was verified on the real hardware with open-ended technical questions — parallel vs.
+      sequential processing, quantization in machine learning — and returned correct, well-structured spoken
+      answers. That confirmed the full speech-to-LLM-to-speech path end to end, not just the API call.</p>
+
+    <h2 class="reveal" data-i18n="k077"><span class="step">03</span> What's next</h2>
+    <p class="reveal" data-i18n="k078">Two things are on the list. First, cutting response latency — the delay between finishing a
+      sentence and hearing the answer — and adding hands-free operation with a wake word instead of
+      press-to-talk. Second, the interesting part: building purpose-built apps on top of the agent, so the Pi
+      stops being a general chatbot and starts doing specific jobs in the lab.</p>
+    <ul class="proj-points reveal">
+      <li data-i18n="k079">lower end-to-end latency (capture → transcript → first spoken word)</li>
+      <li data-i18n="k080">wake-word mode, so it listens without a keypress</li>
+      <li data-i18n="k081">domain apps on top of the loop — the agent as an interface to lab tools, not just a chat partner</li>
+    </ul>
+
+    <h2 class="reveal" data-i18n="k082"><span class="step">04</span> In use, and how it works</h2>
+    <div class="gallery reveal">
+      <span class="vid-label" data-i18n="k083">▸ the assistant running on the Pi — a real terminal session</span>
+      <a class="wide" href="../assets/projects/pi-voice-terminal.png" target="_blank"><img src="../assets/projects/pi-voice-terminal.png" alt="Terminal session on the Raspberry Pi: status bar shows mic ready, Kimi k2.6 and speaker, followed by a spoken exchange about parallel vs. sequential processing and quantization" loading="lazy"></a>
+      <span class="vid-label" data-i18n="k084">▸ the loop it runs — listen · transcribe · reason · speak</span>
+      <a class="wide" href="../assets/projects/pi-voice-loop.svg" target="_blank"><img src="../assets/projects/pi-voice-loop.svg" alt="Voice assistant loop: Raspberry Pi microphone captures speech, transcribes it locally, sends the transcript to the Kimi LLM, and speaks the reply through the speaker — with a terminal session and control keys shown" loading="lazy"></a>
+    </div>
+    <p class="gallery-caption" data-i18n="k085">▸ click any image to view it full-size · the session above answers two questions out loud: parallel vs. sequential processing, and quantization in machine learning (V to talk, C to clear, Q to quit)</p>
+
+    <div class="pager reveal">
+      <a href="exam-solver.html" data-i18n="k086">← prev · Exam Solver</a>
+      <a class="back" href="../index.html#projects" data-i18n="k087">back to all projects</a>
+      <a href="yolo-lab-parts.html" data-i18n="k088">next · AR4 gripper &amp; YOLO →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k089">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k090">P-09</span>
+  </div>
+</footer>
+
+<script>
+  /* reveal-on-scroll. Two rules learned the hard way:
+     1) threshold must be 0 — a ratio threshold can never be met by a block taller than
+        the viewport (long photo galleries), leaving it stuck at opacity:0 forever;
+     2) no negative bottom rootMargin, and a scroll sweep on top of the observer, so
+        short blocks at the very bottom of the page still reveal. */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  // safety net: catches anything the observer skips during very fast scrolling
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
+  };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+</script>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

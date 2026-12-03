@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k114">P-07 · 6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO — Mouad</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="GigE camera bring-up on the AR4, a six-class lab-parts dataset annotated in Roboflow, and a fine-tuned YOLO model detecting live at 0.93–0.98 confidence.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topline"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html" data-i18n="k115">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li data-i18n="k116"><a class="nav-cta" href="../index.html#projects">← all projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="proj-page">
+  <div class="wrap">
+    <div class="kicker reveal">P-07 — Vision · Dataset · YOLO</div>
+    <h1 class="proj-title reveal" data-i18n="k117">6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO</h1>
+    <p class="proj-sub reveal" data-i18n="k118">From camera bring-up to a working detector: an industrial Dahua GigE camera on
+      the AR4 cell, a self-built dataset of the parts actually on the lab bench, and a fine-tuned YOLO model
+      that spots them live at 0.93–0.98 confidence.</p>
+    <div class="page-tags reveal">
+      <span class="tag" data-i18n="k119">GigE Vision</span><span class="tag" data-i18n="k120">Dahua SDK</span><span class="tag" data-i18n="k121">YOLO</span><span class="tag" data-i18n="k122">Roboflow</span><span class="tag" data-i18n="k123">Python</span><span class="tag" data-i18n="k124">OpenCV</span>
+    </div>
+
+    <h2 class="reveal" data-i18n="k125"><span class="step">01</span> Camera bring-up — Dahua A5131MG75</h2>
+    <p class="reveal" data-i18n="k126">The vision half of the AR4 started with hardware. I set the camera up in
+      <strong>MVViewer</strong> — device discovery, IP configuration, then inspection: range, focus, exposure
+      and gain on live mono frames. Once I understood the sensor, I <strong>wrote my own live-preview
+      application directly on the camera SDK</strong> so the vendor app is no longer needed to see the
+      stream.</p>
+    <p class="reveal" data-i18n="k127">One lesson came straight from the bench: preview latency was terrible — about 7 fps —
+      until I moved the camera off the shared USB-Ethernet link and plugged it <strong>directly into the
+      laptop's Ethernet port</strong>. That took the stream past <strong>60 fps</strong>.</p>
+    <ul class="proj-points reveal">
+      <li data-i18n="k128">mono 1280×1024 stream · own SDK-based preview app · 60+ fps after the cabling fix</li>
+      <li data-i18n="k129">exposure / gain / focus tuning done against real lab scenes</li>
+    </ul>
+
+    <h2 class="reveal" data-i18n="k130"><span class="step">02</span> Why the dataset had to exist</h2>
+    <p class="reveal" data-i18n="k131">Running <strong>YOLOv8</strong> on the live preview made the problem obvious: the model
+      confidently detected classes from its training set — scissors, for example — but everything on my bench
+      got framed and mislabelled. A bottle cap became a "toy"; a pair of pliers produced a list of
+      low-confidence guesses. The detector was fine; the data was wrong for this domain.</p>
+    <p class="reveal" data-i18n="k132">So I built the dataset the model was missing, captured with the AR4 camera itself:
+      <strong>6 classes — ESP32, LCD1602, tiny breadboard, resistor, transistor, ultrasonic sensor —
+      100+ images each</strong>, all captured, organised and <strong>annotated in Roboflow</strong> before a
+      single training run.</p>
+
+    <h2 class="reveal" data-i18n="k133"><span class="step">03</span> Fine-tuning &amp; results</h2>
+    <p class="reveal" data-i18n="k134">I fine-tuned YOLO on the six classes and re-tested live. Training curves converged
+      cleanly, and the model now spots the lab parts in the live stream at <strong>0.93–0.98
+      confidence</strong> — the same objects that were mislabelled a week earlier.</p>
+    <ul class="proj-points reveal">
+      <li data-i18n="k135">6 classes · 100+ images per class · Roboflow annotation</li>
+      <li data-i18n="k136">fine-tuned YOLO → live detections at 0.93–0.98 confidence</li>
+      <li data-i18n="k137">one live frame: 4 objects detected at once — transistor 0.98 · resistor 0.77 · breadboard 0.97 · ultrasonic 0.99</li>
+      <li data-i18n="k138">update: gripper mechanically complete — DS3225 servo + gear-driven jaws assembled and grip-tested; next: wrist-flange mounting, angle calibration, grasp testing</li>
+    </ul>
+
+    <h2 class="reveal" data-i18n="k139"><span class="step">04</span> Gallery</h2>
+    <div class="gallery reveal">
+      <a href="../assets/projects/dataset-esp32-samples.png" target="_blank"><img src="../assets/projects/dataset-esp32-samples.png" alt="Contact sheet of the ESP32 class — 100+ captured samples" loading="lazy"></a>
+      <a href="../assets/projects/dataset-lcd1602-samples.png" target="_blank"><img src="../assets/projects/dataset-lcd1602-samples.png" alt="Contact sheet of the LCD1602 class — 100+ captured samples" loading="lazy"></a>
+      <a href="../assets/projects/dataset-ultrasonic-samples.png" target="_blank"><img src="../assets/projects/dataset-ultrasonic-samples.png" alt="Contact sheet of the ultrasonic sensor class — 100+ captured samples" loading="lazy"></a>
+      <a href="../assets/projects/yolo-live-pliers.png" target="_blank"><img src="../assets/projects/yolo-live-pliers.png" alt="Pretrained YOLO live preview with a list of low-confidence guesses" loading="lazy"></a>
+      <a class="wide" href="../assets/projects/roboflow-annotation.png" target="_blank"><img src="../assets/projects/roboflow-annotation.png" alt="Roboflow annotation view with an ultrasonic sensor outlined as a polygon" loading="lazy"></a>
+      <a class="wide" href="../assets/projects/yolo-training-curves.png" target="_blank"><img src="../assets/projects/yolo-training-curves.png" alt="Training and validation box / class loss curves" loading="lazy"></a>
+      <a class="wide" href="../assets/projects/yolo-detect-four-objects.png" target="_blank"><img src="../assets/projects/yolo-detect-four-objects.png" alt="Live YOLO frame detecting four objects at once — transistor 0.98, resistor 0.77, tiny breadboard 0.97, ultrasonic sensor 0.99" loading="lazy"></a>
+      <a href="../assets/projects/yolo-detect-breadboard.png" target="_blank"><img src="../assets/projects/yolo-detect-breadboard.png" alt="Fine-tuned model detecting a tiny breadboard at 0.98 confidence" loading="lazy"></a>
+      <a href="../assets/projects/yolo-detect-ultrasonic.png" target="_blank"><img src="../assets/projects/yolo-detect-ultrasonic.png" alt="Fine-tuned model detecting an ultrasonic sensor" loading="lazy"></a>
+      <a href="../assets/projects/yolo-detect-transistor.png" target="_blank"><img src="../assets/projects/yolo-detect-transistor.png" alt="Fine-tuned model detecting a transistor" loading="lazy"></a>
+      <span class="vid-label" data-i18n="k140">▸ the gripper these detections will drive — 3D-printed parts and the assembled servo gripper on the AR4</span>
+      <a href="../assets/projects/gripper-ar4-assembled.png" target="_blank"><img src="../assets/projects/gripper-ar4-assembled.png" alt="3D-printed servo gripper assembled and mounted on the AR4 wrist" loading="lazy"></a>
+      <a href="../assets/projects/gripper-printed-parts.png" target="_blank"><img src="../assets/projects/gripper-printed-parts.png" alt="3D-printed gripper components — base, carriage, center bar, gear and jaws in PETG" loading="lazy"></a>
+    </div>
+    <p class="gallery-caption" data-i18n="k141">▸ click any photo to view full-size</p>
+
+    <div class="pager reveal">
+      <a href="pen-plotter-tictactoe.html" data-i18n="k142">← prev · Pen Plotter &amp; Tic-Tac-Toe</a>
+      <a class="back" href="../index.html#projects" data-i18n="k143">back to all projects</a>
+      <a href="exam-solver.html" data-i18n="k144">next · Exam Solver →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k145">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k146">P-07 / P-07</span>
+  </div>
+</footer>
+
+<script>
+  /* reveal-on-scroll. Two rules learned the hard way:
+     1) threshold must be 0 — a ratio threshold can never be met by a block taller than
+        the viewport (long photo galleries), leaving it stuck at opacity:0 forever;
+     2) no negative bottom rootMargin, and a scroll sweep on top of the observer, so
+        short blocks at the very bottom of the page still reveal. */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  // safety net: catches anything the observer skips during very fast scrolling
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
+  };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+</script>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

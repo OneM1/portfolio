@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title data-i18n="k234">Mouad El Hourre — Résumé</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  @page{size:A4;margin:0}
+  :root{
+    --ink:#1a1a1a;--soft:#4a4a4a;--muted:#767676;--red:#A31F34;--line:#dcdcdc;
+    --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+    --sans:'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;min-height:297mm;padding:11mm 14mm 9mm;display:flex;flex-direction:column}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--ink);padding-bottom:8px}
+  h1{font-size:26px;letter-spacing:-.01em;line-height:1.05}
+  .role{font-family:var(--mono);font-size:10.5px;color:var(--red);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+  .contact{font-family:var(--mono);font-size:10px;color:var(--soft);text-align:right;line-height:1.6}
+  .contact a{color:var(--ink);text-decoration:none}
+
+  section{margin-top:8px}
+  h2{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:3px;margin-bottom:6px}
+
+  .summary{font-size:10.8px;color:var(--soft);line-height:1.45;max-width:182mm}
+
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;font-size:10.2px;line-height:1.4}
+  .skills b{color:var(--ink);font-weight:600}
+  .skills span{color:var(--soft)}
+
+  .item{margin-bottom:6px}
+  .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .item-head h3{font-size:12.2px;font-weight:600}
+  .item-head h3 a{color:var(--red);text-decoration:none;font-family:var(--mono);font-size:9.5px}
+  .when{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap}
+  .stack{font-family:var(--mono);font-size:9.2px;color:var(--red);margin-top:0}
+  .item p{font-size:10.3px;color:var(--soft);line-height:1.4;margin-top:2px}
+  .item ul{margin:2px 0 0 13px}
+  .item li{font-size:10.3px;color:var(--soft);line-height:1.4}
+
+  footer{margin-top:auto;padding-top:6px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1 data-i18n="k235">Mouad El Hourre</h1>
+      <div class="role">Software Engineer — Backend · ML Systems</div>
+    </div>
+    <div class="contact">
+      China<br>
+      github.com/OneM1<br>
+      <a href="mailto:15d-b429vukult@dingtalk.com" data-i18n="k236">15d-b429vukult@dingtalk.com</a>
+    </div>
+  </header>
+
+  <section>
+    <p class="summary" data-i18n="k237">Backend and ML engineer: FastAPI services, RAG pipelines, LLM quantization for edge
+      deployment, and computer vision — comfortable owning a system end to end, from schema and API contracts to
+      model training and the frontend that consumes it. Side track: robotics, putting that same software on a
+      6-axis AR4 arm and a Raspberry Pi.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="k238">Skills</h2>
+    <div class="skills">
+      <div><b>Languages</b> — <span data-i18n="k239">Python · C · TypeScript · JavaScript · SQL · G-code</span></div>
+      <div><b>Backend</b> — <span data-i18n="k240">FastAPI · SQLModel · PostgreSQL · Alembic · JWT auth · Pydantic v2</span></div>
+      <div><b>ML / CV</b> — <span data-i18n="k241">PyTorch · YOLO fine-tuning · OpenCV · quantization (GGUF / ONNX / TFLite)</span></div>
+      <div><b>Applied AI</b> — <span data-i18n="k242">RAG · Pinecone · Gemini · Kimi API · HuggingFace · ASR/TTS voice loops</span></div>
+      <div><b>Frontend</b> — <span data-i18n="k243">Vue 3 · React 18 · Tailwind · Streamlit · Vite</span></div>
+      <div><b>Robotics</b> — <span data-i18n="k244">AR4 motion · RoboDK · GigE camera SDKs · Roboflow · Raspberry Pi</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k245">Projects — github.com/OneM1</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k246">TSSQ — Task-Specific Sensitivity Quantization <a href="https://github.com/OneM1/TSSQ">github.com/OneM1/TSSQ</a></h3>
+        <span class="when" data-i18n="k247">2026</span>
+      </div>
+      <div class="stack">Python · PyTorch · quantization · GGUF / ONNX / TFLite</div>
+      <ul>
+        <li data-i18n="k248">Framework for edge deployment of LLMs: profiles per-layer accuracy loss under quantization on real task data, then allocates the bit budget with a greedy (1 − 1/e)-approximation algorithm.</li>
+        <li data-i18n="k249">GPT-2 at 3.3 average bits ≈ 103 MB vs 498 MB FP16 (~5× memory reduction), task accuracy above uniform 4-bit baselines. CLI pipeline: profiler → allocator → quantizer → hardware-aware export.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k250">Shipper — Document Compliance Checker <a href="https://github.com/OneM1/shipper">github.com/OneM1/shipper</a></h3>
+        <span class="when" data-i18n="k251">2026</span>
+      </div>
+      <div class="stack">FastAPI · React 18 + TypeScript · OCR / LLM · ReportLab</div>
+      <ul>
+        <li data-i18n="k252">Catches export-documentation errors before shipments leave port: OCR + LLM field extraction from invoices and packing lists, checked by a Pydantic v2 validation engine (HS codes, values, consignee) plus cross-document consistency rules.</li>
+        <li data-i18n="k253">Bilingual (CN/EN) compliance reports generated as PDFs, with concrete fix instructions.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k254">Exam Solver — Camera-to-LLM Answering &amp; Grading</h3>
+        <span class="when" data-i18n="k255">2026</span>
+      </div>
+      <div class="stack">Python · Kimi LLM · OCR · OpenCV · GUI</div>
+      <ul>
+        <li data-i18n="k256">Scans a photographed exam sheet and sends it to the Kimi LLM — OCR reads the questions, the model solves them, and the run emits an annotated sheet, a structured exam plan (JSON) and a solve report.</li>
+        <li data-i18n="k257">Grading mode checks an answered sheet question by question like a teacher: marked page, score, letter grade and report (demo: algorithms quiz 10/10, grade A). In progress: pen-plotter integration that writes the answers onto the physical sheet.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k258">Raspberry Pi Voice Assistant — Kimi Speech Loop</h3>
+        <span class="when" data-i18n="k259">2026</span>
+      </div>
+      <div class="stack">Python · Raspberry Pi · Kimi k2.6 · ASR / TTS</div>
+      <ul>
+        <li data-i18n="k260">Full speech-to-LLM-to-speech loop running entirely on the Pi: microphone capture → on-device transcription → Kimi inference → spoken reply, in a terminal UI with press-to-talk, clear and quit controls plus live state indicators. Next: lower latency and wake-word operation.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k261">Knowledge AI — RAG Over Private Documents <a href="https://github.com/OneM1/knowledge-ai-rag">github.com/OneM1/knowledge-ai-rag</a></h3>
+        <span class="when" data-i18n="k262">2026</span>
+      </div>
+      <div class="stack">Python · Pinecone · Gemini · HuggingFace · Streamlit</div>
+      <ul>
+        <li data-i18n="k263">RAG over private files — PDF, DOCX, CSV, XLSX into a vector store, semantic search, source attribution on every answer.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k264">Full-Stack Blog Platform <a href="https://github.com/OneM1/Fastapi">github.com/OneM1/Fastapi</a></h3>
+        <span class="when" data-i18n="k265">2026</span>
+      </div>
+      <div class="stack">FastAPI · SQLModel · PostgreSQL · Alembic · Vue 3</div>
+      <ul>
+        <li data-i18n="k266">JWT auth with bcrypt, users / posts / voting REST API with pagination and search, Alembic migrations, Vue 3 Composition-API frontend.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k267">Robotics &amp; Computer Vision — AR4 Platform</h3>
+        <span class="when" data-i18n="k268">2026</span>
+      </div>
+      <div class="stack">Python · YOLO · OpenCV · G-code · Dahua GigE SDK</div>
+      <ul>
+        <li data-i18n="k269">Fine-tuned YOLO on a self-built 6-class lab-parts dataset (100+ images per class, Roboflow) — live detections at 0.93–0.98 confidence; custom SDK preview app replacing the vendor tool, with a 7 → 60+ fps fix via a direct Ethernet link.</li>
+        <li data-i18n="k270">G-code motion pipelines: AR4 whiteboard-drawing robot (SVG → jscut → G-code → 6-axis motion) and a pen plotter that plays tic-tac-toe against hand-drawn moves read by a camera.</li>
+        <li data-i18n="k271">Servo-driven gripper end-effector: PETG-printed housing and gear-driven jaws on a DS3225 high-torque servo — mechanically complete and grip-tested, ready for wrist mounting, calibration and grasp testing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k272">Education</h2>
+    <div class="item">
+      <div class="item-head"><h3 data-i18n="k273">B.Sc. Computer Science</h3></div>
+      <p data-i18n="k274">Algorithms and data structures, operating systems, databases, networks and software engineering.</p>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <h3 data-i18n="k275">Master's research — Robotics &amp; Embodied AI</h3>
+        <span class="when" data-i18n="k276">in progress</span>
+      </div>
+      <p data-i18n="k277">Robot perception, motion control and vision-guided manipulation on the AR4 platform.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="k278">Mouad El Hourre</span>
+    <span data-i18n="k279">references &amp; project demos: github.com/OneM1</span>
+  </footer>
+</div>
+<script src="assets/i18n.js"></script>
+</body>
+</html>
