@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k280">P-10 · Vision-Guided Pick-and-Place — AR4 — Mouad</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="A complete vision-to-motion pipeline on the AR4: robust homography calibration, an ArUco reference, a custom 3D-printed servo gripper and a reviewed HMI pick-and-lift that picks real objects.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topline"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html" data-i18n="k115">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li data-i18n="k116"><a class="nav-cta" href="../index.html#projects">← all projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="proj-page">
+  <div class="wrap">
+
+    <div class="kicker">P-10 · Machine Learning &amp; Data Mining — course project</div>
+    <h1 class="proj-title reveal" data-i18n="k281">Vision-Guided Pick-and-Place with an AR4 Robot Arm</h1>
+    <p class="proj-sub reveal" data-i18n="k282">A complete vision-to-motion pipeline: calibrate the fixed camera with a robust homography, lock an ArUco reference, drive a custom 3D-printed servo gripper, and generate a reviewed HMI program that picks real objects.</p>
+    <div class="page-tags reveal">
+      <span class="tag">AR4</span><span class="tag">Camera calibration</span><span class="tag">Homography</span>
+      <span class="tag">ArUco</span><span class="tag">Servo gripper</span><span class="tag">3D printing</span>
+      <span class="tag">OpenCV</span><span class="tag">Python</span><span class="tag">HMI motion</span>
+    </div>
+
+    <h2 class="reveal"><span class="step">01</span><span data-i18n="k283">The complete chain</span></h2>
+    <p class="reveal" data-i18n="k284">Small-scale lab automation needs a robot that can see, localise and act. This work closes that loop end to end on an Annin Robotics AR4: a fixed camera observes the workspace, a calibrated planar homography maps pixels to robot-base XY, an ArUco marker gives a robust target reference, and a custom 3D-printed servo gripper does the grasping. Every stage produces a reviewable output — calibration files, validation errors, gripper parameters and HMI program text — and the vision software never moves the arm silently: motion is reviewed and started in the HMI.</p>
+    <ul class="proj-points reveal">
+      <li>fixed camera + 9×6 checkerboard → RANSAC homography, 1.553 mm fit RMS / 2.515 mm leave-one-out</li>
+      <li>ArUco DICT_6X6_250 ID 2 → confirmed hover pose → robot-base XY</li>
+      <li>custom 3D-printed servo gripper (DS3225 + Arduino Mega 2560) → open / close from the HMI</li>
+      <li>reviewed AR4 HMI pick-and-lift program, executed on the physical arm</li>
+      <li>safety by design: preview/export separated from execution, operator keeps the e-stop</li>
+    </ul>
+
+    <h2 class="reveal"><span class="step">02</span><span data-i18n="k285">Why the YOLO detector isn't in the pick loop</span></h2>
+    <p class="reveal" data-i18n="k286">Earlier in the project I built and fine-tuned a six-class YOLOv8n detector for the lab parts — that work lives on as its <strong>own project</strong>, not as part of this pick-and-place demo. The reason is a <strong>camera-domain shift</strong>: the detector was trained on images from a Dahua camera, but the final robot cell used a different USB camera with different optics, distortion, illumination and viewpoint. On that stream the detector no longer localised objects reliably, so the demonstration used <strong>ArUco ID 2</strong> — a fiducial whose dictionary-based decoding does not depend on learned appearance — as the robust target reference instead. The dataset and detector remain valid work: they establish the data and training pipeline, and returning to YOLO-guided picking simply means adding USB-camera images and retraining.</p>
+    <ul class="proj-points reveal">
+      <li>trained on Dahua images, deployed on a USB camera → detection degraded (camera-domain shift)</li>
+      <li>ArUco marker chosen for the demo: geometry + dictionary decoding, independent of learned appearance</li>
+      <li>the six-class dataset &amp; YOLO detector are a separate project — not removed, just not used in this loop</li>
+    </ul>
+    <p class="reveal proj-caption" data-i18n="k287">▸ a camera-domain shift is a real failure mode: strong validation scores do not guarantee field reliability</p>
+
+    <h2 class="reveal"><span class="step">03</span><span data-i18n="k288">Camera calibration &amp; coordinate mapping</span></h2>
+    <p class="reveal" data-i18n="k289">Camera intrinsics and distortion were estimated from a fixed camera and a printed 9×6 checkerboard (8×5 inner corners). <strong>26 checkerboard intersections</strong> were touched with the robot pointer; RANSAC at a 3.0 mm threshold kept <strong>12 consistent points</strong> and excluded 14 — which were preserved in the source file for traceability rather than deleted. The resulting homography maps undistorted pixels (u, v) to robot-base XY.</p>
+    <ul class="proj-points reveal">
+      <li>fit RMS 1.553 mm · leave-one-out RMS 2.515 mm · max leave-one-out error 4.281 mm</li>
+      <li>accepted limits — 3.0 mm LOO RMS and 5.0 mm max point error — both satisfied</li>
+      <li>undistort every frame first: the homography is estimated from, and applied to, undistorted detections</li>
+    </ul>
+    <p class="reveal proj-caption" data-i18n="k290">▸ calibration setup, the homography sketch and the confirmed ArUco hover export below</p>
+
+    <h2 class="reveal"><span class="step">04</span><span data-i18n="k302">The gripper — printed end-effector</span></h2>
+    <p class="reveal" data-i18n="k303">Grasping is done by a custom end-effector built for the arm: <strong>3D-printed PETG parts</strong> assembled into a housing with gear-driven jaws, powered by a <strong>DS3225 high-torque digital servo</strong> secured with machine screws. The servo is driven from an <strong>Arduino Mega 2560</strong> running the Annin Robotics sketch; its +5 V comes from a separate battery pack (not the Mega's logic regulator), with grounds tied together and wires shielded from stepper noise. In the AR4 HMI, servo 1 → position 160 opens the fingers and position 0 closes them, each followed by a 1.0 s wait, so the generated pick-and-lift program can open and close at exactly the right points in the motion.</p>
+    <ul class="proj-points reveal">
+      <li>3D-printed PETG housing + gear-driven jaws, driven by a DS3225 high-torque servo</li>
+      <li>Arduino Mega 2560 + separate 5 V battery; common ground and shielded wiring</li>
+      <li>servo 1 → 160 open / 0 close, with a 1.0 s wait after each command</li>
+    </ul>
+    <p class="reveal proj-caption" data-i18n="k304">▸ printed parts and the assembled gripper on the AR4 below</p>
+
+    <h2 class="reveal"><span class="step">05</span><span data-i18n="k291">Pick-and-lift &amp; demonstration</span></h2>
+    <p class="reveal" data-i18n="k292">With ArUco ID 2 as the target, the detected centre is mapped through the homography, a confirmed hover pose is applied, and a six-step HMI sequence is generated: <strong>open gripper → move to hover → descend 36.546 mm → close gripper → wait → lift</strong>. The program was run in the AR4 HMI and <strong>several objects were picked successfully</strong> — a qualitative functional demonstration; a quantified success rate remains future work.</p>
+    <ul class="proj-points reveal">
+      <li>confirmed hover X 464.820 / Y −54.166 / Z 180.114 mm → pick at Z 143.568 mm</li>
+      <li>exported as a reviewable aruco_pick_lift.ar4 program; no placement move, so grasp and lift can be evaluated first</li>
+      <li>demonstrated: target detected → XY mapped → offset applied → approach / grasp / lift executed on the physical arm</li>
+    </ul>
+    <p class="reveal proj-caption" data-i18n="k293">▸ the confirmed-hover export, the generated HMI program and the four-stage sequence below</p>
+
+    <h2 class="reveal"><span class="step">06</span><span data-i18n="k294">Limitations &amp; next steps</span></h2>
+    <p class="reveal" data-i18n="k295">The report is candid about what remains: plane-only homography parallax, an offset confirmed for one marker and setup, a generic grasp strategy, no logged trial campaign, and fixed lighting. Next priorities are to run a logged repeatability campaign, validate a placement pose, investigate object-specific grasp strategies, and — if YOLO guidance is to return to the loop — collect USB-camera images and retrain the detector for that domain. This moves the system from a successful demonstration toward a measurable and dependable lab-automation platform.</p>
+    <ul class="proj-points reveal">
+      <li>run 50–100 logged trials → quantified success rate and repeatability</li>
+      <li>validate a placement pose → full pick-and-place, not just pick-and-lift</li>
+      <li>object-specific grasp points + force feedback → reliable handling of small / irregular parts</li>
+      <li>retrain the detector on USB-camera images → bring YOLO guidance back into the loop</li>
+    </ul>
+
+    <div class="report-badge reveal">
+      <div>
+        <div class="report-badge-label">FULL REPORT · 29 PAGES · PDF</div>
+        <p>Vision-Guided Pick-and-Place with an AR4 Robot Arm — Dataset Development, Camera Calibration, and Robotic Manipulation.</p>
+      </div>
+      <a href="../assets/robot-report-vision-guided-pick-and-place.pdf?v=20261217" target="_blank" rel="noopener" data-i18n="k296">Read the full report ↗</a>
+    </div>
+
+    <h2 class="reveal"><span class="step">07</span>Gallery</h2>
+    <div class="gallery reveal">
+      <a class="wide" href="../assets/projects/ar4-vps-system.png" target="_blank"><img src="../assets/projects/ar4-vps-system.png" alt="Overall vision-guided system: camera, AR4 arm, 3D-printed gripper, checkerboard and computer" loading="lazy"></a>
+      <a class="wide" href="../assets/projects/ar4-vps-architecture.png" target="_blank"><img src="../assets/projects/ar4-vps-architecture.png" alt="Vision-to-motion software architecture: camera capture, ArUco detection, homography mapping and HMI command generation" loading="lazy"></a>
+      <a href="../assets/projects/ar4-vps-calibration-setup.png" target="_blank"><img src="../assets/projects/ar4-vps-calibration-setup.png" alt="Fixed camera and printed checkerboard calibration setup in the AR4 workspace" loading="lazy"></a>
+      <a href="../assets/projects/ar4-vps-homography.png" target="_blank"><img src="../assets/projects/ar4-vps-homography.png" alt="Planar homography mapping an undistorted image point to robot-base XY coordinates" loading="lazy"></a>
+      <a class="wide" href="../assets/projects/ar4-vps-aruco-detection.png" target="_blank"><img src="../assets/projects/ar4-vps-aruco-detection.png" alt="ArUco ID 2 detection with the confirmed hover coordinates displayed in the capture window" loading="lazy"></a>
+
+      <span class="vid-label" data-i18n="k305">the gripper — printed parts &amp; assembly</span>
+      <a class="wide" href="../assets/projects/gripper-parts-fresh-print.jpg" target="_blank"><img src="../assets/projects/gripper-parts-fresh-print.jpg" alt="Freshly printed PETG gripper parts on the build plate: base, carriage, center bar, gear and both jaws" loading="lazy"></a>
+      <a href="../assets/projects/gripper-housing-top.jpg" target="_blank"><img src="../assets/projects/gripper-housing-top.jpg" alt="Top view of the printed gripper housing with the gear mechanism seated" loading="lazy"></a>
+      <a href="../assets/projects/gripper-gear-assembly.jpg" target="_blank"><img src="../assets/projects/gripper-gear-assembly.jpg" alt="Gear-driven jaw mechanism assembled inside the printed housing" loading="lazy"></a>
+      <a href="../assets/projects/gripper-servo-ds3225.jpg" target="_blank"><img src="../assets/projects/gripper-servo-ds3225.jpg" alt="DS3225 high-torque digital servo secured in the printed base with machine screws" loading="lazy"></a>
+      <a href="../assets/projects/gripper-printed-parts.png" target="_blank"><img src="../assets/projects/gripper-printed-parts.png" alt="Close-up contact sheet of the individual printed gripper components" loading="lazy"></a>
+      <a href="../assets/projects/gripper-assembled-wiring.jpg" target="_blank"><img src="../assets/projects/gripper-assembled-wiring.jpg" alt="Assembled gripper wired to an Arduino Mega 2560 with a separate battery pack" loading="lazy"></a>
+      <a href="../assets/projects/gripper-ar4-assembled.png" target="_blank"><img src="../assets/projects/gripper-ar4-assembled.png" alt="Servo gripper assembled and mounted on the AR4 wrist" loading="lazy"></a>
+
+      <a class="wide" href="../assets/projects/ar4-vps-hmi-program.png" target="_blank"><img src="../assets/projects/ar4-vps-hmi-program.png" alt="Generated pick-and-lift program open in the AR4 HMI, with hover, descent, grip and lift steps" loading="lazy"></a>
+      <a class="wide" href="../assets/projects/ar4-vps-pick-lift.png" target="_blank"><img src="../assets/projects/ar4-vps-pick-lift.png" alt="Four-stage pick-and-lift sequence: hover pose, descent, servo close and lift" loading="lazy"></a>
+    </div>
+    <p class="gallery-caption reveal" data-i18n="k297">▸ click any figure to view full-size</p>
+
+    <div class="pager reveal">
+      <a href="yolo-lab-parts.html" data-i18n="k298">← prev · Lab-Parts Dataset &amp; YOLO</a>
+      <a class="back" href="../index.html#projects">back to all projects</a>
+      <a href="../assets/robot-report-vision-guided-pick-and-place.pdf?v=20261217" target="_blank" rel="noopener" data-i18n="k299">full report PDF →</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k112">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k300">P-10 / P-10</span>
+  </div>
+</footer>
+
+<style>
+  .proj-caption{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.03em;margin:16px 0 0}
+  .report-badge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin:44px 0 8px;padding:24px 28px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff}
+  .report-badge-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+  .report-badge p{font-size:14px;color:var(--ink-soft);max-width:70ch;margin-top:8px}
+  .report-badge a{font-family:var(--mono);font-size:13px;color:#fff;background:var(--ink);padding:11px 18px;text-decoration:none;white-space:nowrap;transition:background .2s}
+  .report-badge a:hover{background:var(--red)}
+</style>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else { revealEls.forEach(revealNow); }
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => { if (sweepQueued) return; sweepQueued = true; requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); }); };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+</script>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

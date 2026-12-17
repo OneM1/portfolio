@@ -45,7 +45,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(253,253,253,.92);backdrop-f
 
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .gallery a{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;overflow:hidden}
-.gallery img{display:block;width:100%;max-height:72vh;height:auto;transition:transform .35s ease}
+.gallery img{display:block;width:100%;max-height:72vh;height:auto;object-fit:contain;transition:transform .35s ease}
 .gallery a:hover img{transform:scale(1.03)}
 .gallery .wide{grid-column:1/-1}
 .gallery video{display:block;width:100%;border:1px solid var(--line);background:#000}

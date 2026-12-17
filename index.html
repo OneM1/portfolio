@@ -230,10 +230,11 @@
         <p data-i18n="k162">The robotics line on this page started the same way — I wanted to see my software move atoms,
           not just bits. That turned into G-code motion pipelines, an industrial camera bring-up, and a
           fine-tuned YOLO detector on a 6-axis AR4 arm. I've since assembled a servo-driven gripper for it
-          (DS3225 high-torque servo, gear-driven jaws) — mechanically complete and ready for wrist-flange
-          mounting and grasp testing. Around the same hardware I built an exam-solver that reads a paper
-          sheet with a camera and lets an LLM answer and grade it, and a voice assistant that runs entirely
-          on a Raspberry Pi. Next: wiring the gripper into the YOLO detections for real pick-and-place.</p>
+          (DS3225 high-torque servo, gear-driven jaws), calibrated the workspace with a robust homography, and
+          closed the loop into a demonstrated vision-guided pick-and-lift that picked real objects. Around the
+          same hardware I built an exam-solver that reads a paper sheet with a camera and lets an LLM answer
+          and grade it, and a voice assistant that runs entirely on a Raspberry Pi. Next: a larger USB-camera
+          dataset, a logged repeatability campaign and a validated placement pose.</p>
         <p data-i18n="k163">Currently looking for <strong>backend / ML engineering roles</strong> where I can own systems end-to-end.</p>
       </div>
       <div class="facts reveal">
@@ -450,26 +451,26 @@
         <img src="assets/projects/pi-voice-terminal.png" alt="The voice assistant running in a terminal on the Raspberry Pi: NEO banner, status bar showing mic ready, Kimi k2.6 and speaker, and a spoken exchange about parallel vs sequential processing and quantization" loading="lazy" style="width:100%;height:auto;margin-top:22px;border:1px solid var(--line);background:#111">
       </a>
 
-      <!-- ================= P-10 · AR4 SERVO GRIPPER ================= -->
-      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
+      <!-- ================= P-10 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
+      <a class="proj featured reveal" href="projects/vision-pick-place.html">
         <div class="proj-body">
           <div class="proj-top"><span class="proj-id">P-10</span><span class="proj-arrow">↗</span></div>
-          <h3>AR4 Servo Gripper — Printed End-Effector for Pick-and-Place</h3>
-          <p>The end effector that will turn YOLO detections into actual grasps. 3D-printed parts assembled
-            around a DS3225 high-torque digital servo secured in the printed base housing with machine
-            screws, driving a gear-driven jaw mechanism — the same arm that saw the parts now gets to hold
-            them. Grip tested and working; mechanically complete and ready for the AR4 wrist flange.</p>
+          <h3>Vision-Guided Pick-and-Place — AR4</h3>
+          <p>The capstone that closes the loop from camera to motion, written up as a full 29-page course report. Calibrated the fixed camera with a robust homography (1.55 mm fit / 2.52 mm leave-one-out RMS), locked an ArUco reference when the deploy camera shifted domain, built a custom 3D-printed servo gripper for the grasp, and generated reviewed AR4 HMI programs that picked real objects off the workspace.</p>
           <ul class="proj-points">
-            <li>3D-printed housing + gear-driven jaws, driven by a DS3225 high-torque servo</li>
-            <li>assembled with machine screws · grip mechanism verified working</li>
-            <li>next: wrist-flange mounting → open/close angle calibration → grasp testing on the six lab-part classes</li>
+            <li>26 checkerboard touch points → RANSAC homography → 2.515 mm leave-one-out RMS</li>
+            <li>ArUco ID 2 + confirmed hover pose → six-step HMI pick-and-lift, executed on the physical arm</li>
+            <li>3D-printed servo gripper — DS3225 + gear-driven jaws on an Arduino Mega 2560</li>
+            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-07)</li>
           </ul>
-          <p class="proj-caption">▸ printed parts + assembled gripper alongside · full vision pipeline on the project page →</p>
-          <div class="tags"><span class="tag">3D printing (PETG)</span><span class="tag">Servo control</span><span class="tag">AR4</span><span class="tag">End-effector design</span><span class="tag">Python</span></div>
+          <p class="proj-caption">▸ full report (PDF) + system, gripper &amp; pick-lift figures on the project page →</p>
+          <div class="tags"><span class="tag">AR4</span><span class="tag">Servo gripper</span><span class="tag">ArUco</span><span class="tag">Camera calibration</span><span class="tag">Homography</span><span class="tag">HMI motion</span></div>
         </div>
         <div class="proj-media">
-          <img src="assets/projects/gripper-printed-parts.png" alt="3D-printed gripper components — base, carriage, center bar, gear and jaws in PETG" loading="lazy">
-          <img src="assets/projects/gripper-ar4-assembled.png" alt="Servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
+          <img class="wide" src="assets/projects/ar4-vps-system.png" alt="Overall vision-guided system: camera, AR4 arm, 3D-printed gripper, checkerboard and computer" loading="lazy">
+          <img src="assets/projects/gripper-ar4-assembled.png" alt="3D-printed servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
+          <img src="assets/projects/ar4-vps-aruco-detection.png" alt="ArUco ID 2 detection with mapped robot coordinates in the capture window" loading="lazy">
+          <img src="assets/projects/ar4-vps-pick-lift.png" alt="Four-stage pick-and-lift sequence: hover, descent, grasp and lift" loading="lazy">
         </div>
       </a>
     </div>
