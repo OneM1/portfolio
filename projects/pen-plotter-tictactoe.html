@@ -3,140 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="k025">P-06 · Pen Plotter — Drawing Machine &amp; Tic-Tac-Toe Opponent — Mouad</title>
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<meta name="description" content="A desktop pen plotter driven by the same G-code toolchain as the AR4 — and a tic-tac-toe game that reads your hand-drawn move with a camera, then draws its own reply in ink.">
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<title>Pen Plotter — moved — Mouad</title>
+<link rel="canonical" href="pen-plotter.html">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=pen-plotter.html">
+<script>location.replace('pen-plotter.html' + (location.hash || ''));</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-
-<div class="topline"></div>
-
-<nav>
-  <div class="wrap nav-inner">
-    <a class="nav-name" href="../index.html" data-i18n="k026">Mouad<span>.</span></a>
-    <ul class="nav-links">
-      <li data-i18n="k027"><a class="nav-cta" href="../index.html#projects">← all projects</a></li>
-    </ul>
-  </div>
-</nav>
-
-<section class="proj-page">
-  <div class="wrap">
-    <div class="kicker reveal">P-06 — G-code · Motion · Vision · Game AI</div>
-    <h1 class="proj-title reveal" data-i18n="k028">Pen Plotter — Drawing Machine &amp; Tic-Tac-Toe Opponent</h1>
-    <p class="proj-sub reveal" data-i18n="k029">A desktop pen plotter driven by the exact G-code toolchain behind the AR4 —
-      and, on top of it, a playable game where you draw your move on paper, a camera recognises it, and the
-      machine answers by plotting its own move in ink.</p>
-    <div class="page-tags reveal">
-      <span class="tag" data-i18n="k030">G-code</span><span class="tag" data-i18n="k031">Stepper motion</span><span class="tag" data-i18n="k032">Python</span><span class="tag" data-i18n="k033">Computer vision</span><span class="tag" data-i18n="k034">Game AI</span><span class="tag" data-i18n="k035">Pen plotter</span><span class="tag" data-i18n="k036">Photo → ink art</span>
-    </div>
-
-    <h2 class="reveal" data-i18n="k037"><span class="step">01</span> The drawing machine</h2>
-    <p class="reveal" data-i18n="k038">Setup was straightforward because it speaks the same language as the arm: connect the
-      plotter to the laptop and drive it with <strong>G-code</strong>. I wrote a generator that converts
-      text, logos and vector shapes into toolpaths, then tuned feed rate and pen-down dwell until the lines
-      landed cleanly on paper. Text, frames, and drawings all plot in ink — the AR4 post-processing pipeline
-      reused almost unchanged on a different machine.</p>
-
-    <h2 class="reveal" data-i18n="k039"><span class="step">02</span> Photo → ink portrait</h2>
-    <p class="reveal" data-i18n="k040">Then I pushed the generator past logos and shapes: feed it <strong>any photo</strong> —
-      a face, a castle, a scene — and it converts the image into pen strokes and plots the whole thing in ink.
-      Portraits come out as dense hatched strokes that read like pencil work; scenes come out stippled, with
-      shading built from thousands of tiny pen dots. The pipeline maps the picture as-is onto the paper: tones
-      become stroke density, edges become lines, and the machine just keeps drawing until the image is on the
-      sheet.</p>
-    <ul class="proj-points reveal">
-      <li data-i18n="k041">input: an ordinary photo — output: a full ink drawing on paper</li>
-      <li data-i18n="k042">portraits rendered as hatched strokes; scenes rendered as stipple shading</li>
-      <li data-i18n="k043">image → stroke conversion → G-code → motion, all automated</li>
-    </ul>
-
-    <h2 class="reveal" data-i18n="k044"><span class="step">03</span> The game</h2>
-    <p class="reveal" data-i18n="k045">Then I built <strong>tic-tac-toe against the plotter itself</strong>. The first version
-      took moves from a terminal prompt. In the improved version the interaction is physical: you draw your
-      mark by hand on the paper board, the camera reads the board and the vision pipeline detects the corners
-      and recognises the move, and the machine evaluates the position and plots its reply in ink — grid lines,
-      marks and the winning stroke all drawn by the machine. Game state, perception, move logic and the
-      drawing toolpaths live in one Python program.</p>
-
-    <ul class="proj-points reveal">
-      <li data-i18n="k046">no keyboard: hand-drawn move → camera + corner detection → recognised board state</li>
-      <li data-i18n="k047">win / block / center-corner heuristic — it beats careless play</li>
-      <li data-i18n="k048">each round is a physical board; state, vision, AI and toolpaths in one program</li>
-    </ul>
-
-    <p class="reveal" data-i18n="k049">Still being tightened: camera stability and full-board corner detection, using the
-      paper more efficiently so a sheet holds more games, and a voice interface — local TTS/STT was too slow
-      and inaccurate, so I'm moving it to ElevenLabs. On the motion side, reducing plotter errors for
-      smoother human–machine interaction.</p>
-
-    <h2 class="reveal" data-i18n="k050"><span class="step">04</span> Gallery</h2>
-    <div class="gallery reveal">
-      <span class="vid-label" data-i18n="k051">▸ portrait drawing — photo in, ink out</span>
-      <video class="wide" controls preload="metadata" playsinline poster="../assets/projects/plotter-portrait-poster.jpg" src="../assets/projects/plotter-portrait-demo.mp4"></video>
-      <a href="../assets/projects/plotter-portrait-drawn.jpg" target="_blank"><img src="../assets/projects/plotter-portrait-drawn.jpg" alt="Pen plotter portrait — a face drawn in ink on paper from a photo" loading="lazy"></a>
-      <a href="../assets/projects/plotter-scene-drawn.png" target="_blank"><img src="../assets/projects/plotter-scene-drawn.png" alt="Pen plotter stippled drawing of a castle scene converted from a photo" loading="lazy"></a>
-      <a href="../assets/projects/plotter-scene-source.png" target="_blank"><img src="../assets/projects/plotter-scene-source.png" alt="The source photo of the castle the plotter drew" loading="lazy"></a>
-      <a href="../assets/projects/plotter-machine.png" target="_blank"><img src="../assets/projects/plotter-machine.png" alt="Pen plotter with pen mounted over paper on the bed" loading="lazy"></a>
-      <span class="vid-label" data-i18n="gal_architecture">▸ Chinese architecture — plotted in ink</span>
-      <video class="wide" controls preload="metadata" playsinline poster="../assets/projects/drawing-poster.jpg" src="../assets/projects/drawing.mp4" data-i18n-alt="Chinese pavilion architectural drawing plotted in ink by the pen plotter"></video>
-      <span class="vid-label" data-i18n="gal_portrait">▸ stippled portrait — from photo to ink dots</span>
-      <video class="wide" controls preload="metadata" playsinline poster="../assets/projects/draculadrawing-poster.jpg" src="../assets/projects/draculadrawing.mp4" data-i18n-alt="Stippled ink portrait drawn by the pen plotter"></video>
-    </div>
-    <p class="gallery-caption" data-i18n="k052">▸ click any photo to view full-size</p>
-
-    <div class="pager reveal">
-      <a href="whiteboard-drawing-robot.html" data-i18n="k053">← prev · Whiteboard Drawing Robot</a>
-      <a class="back" href="../index.html#projects" data-i18n="k054">back to all projects</a>
-      <a href="yolo-lab-parts.html" data-i18n="k055">next · Lab-Parts Dataset &amp; YOLO →</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot">
-    <span data-i18n="k056">© 2026 Mouad. Built by hand, no template.</span>
-    <span data-i18n="k057">P-06 / P-07</span>
-  </div>
-</footer>
-
-<script>
-  /* reveal-on-scroll. Two rules learned the hard way:
-     1) threshold must be 0 — a ratio threshold can never be met by a block taller than
-        the viewport (long photo galleries), leaving it stuck at opacity:0 forever;
-     2) no negative bottom rootMargin, and a scroll sweep on top of the observer, so
-        short blocks at the very bottom of the page still reveal. */
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealNow = el => el.classList.add('in');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
-    },{threshold:0});
-    revealEls.forEach(el=>io.observe(el));
-  } else {
-    revealEls.forEach(revealNow);
-  }
-  // safety net: catches anything the observer skips during very fast scrolling
-  const sweepReveal = () => {
-    const vh = window.innerHeight;
-    revealEls.forEach(el => {
-      if (el.classList.contains('in')) return;
-      const r = el.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) revealNow(el);
-    });
-  };
-  let sweepQueued = false;
-  const queueSweep = () => {
-    if (sweepQueued) return;
-    sweepQueued = true;
-    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
-  };
-  window.addEventListener('scroll', queueSweep, {passive:true});
-  window.addEventListener('resize', queueSweep);
-  window.addEventListener('load', sweepReveal);
-</script>
-<script src="../assets/i18n.js"></script>
+<div class="wrap" style="padding:56px 24px">
+  <p>This project was split in two — a drawing machine and a tic-tac-toe opponent. Redirecting to the
+    <a href="pen-plotter.html">Pen Plotter — Drawing Machine</a> page…
+    The game now lives at <a href="tictactoe-opponent.html">Tic-Tac-Toe Opponent</a>.</p>
+</div>
 </body>
 </html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k306">P-07 · Tic-Tac-Toe Opponent — Hand-Drawn Moves, Plotter Replies — Mouad</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="Tic-tac-toe played against a pen plotter: you draw your move by hand on the paper grid, a camera reads the board and recognises it, and the machine plots its reply in ink.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topline"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html" data-i18n="k026">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li data-i18n="k027"><a class="nav-cta" href="../index.html#projects">← all projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="proj-page">
+  <div class="wrap">
+    <div class="kicker reveal">P-07 — Game AI · Computer Vision · G-code</div>
+    <h1 class="proj-title reveal" data-i18n="k308">Tic-Tac-Toe Opponent — You Draw, the Plotter Replies</h1>
+    <p class="proj-sub reveal" data-i18n="k309">A game played against the pen plotter itself: you draw your mark by hand on the
+      paper grid, a camera reads the board and the vision pipeline recognises your move, and the machine evaluates
+      the position and plots its answer back in ink.</p>
+    <div class="page-tags reveal">
+      <span class="tag" data-i18n="k310">Python</span><span class="tag" data-i18n="k311">Computer vision</span><span class="tag" data-i18n="k312">Game AI</span><span class="tag" data-i18n="k313">G-code</span><span class="tag" data-i18n="k314">Hand-drawn input</span><span class="tag" data-i18n="k315">Pen plotter</span>
+    </div>
+
+    <h2 class="reveal" data-i18n="k316"><span class="step">01</span> The game</h2>
+    <p class="reveal" data-i18n="k317">I built <strong>tic-tac-toe against the plotter itself</strong>. The first version took
+      moves from a terminal prompt: you typed a square, the program answered, and the plotter drew the board.
+      The improved version drops the keyboard entirely — the interaction is physical. You draw your mark by
+      hand on the paper grid, the camera reads the board, the vision pipeline finds the corners and works out
+      which cell you played, and the machine plots its own move back. Grid lines, marks and the winning
+      stroke are all drawn by the machine, and game state, perception, move logic and the drawing toolpaths
+      live in one Python program.</p>
+
+    <h2 class="reveal" data-i18n="k318"><span class="step">02</span> What happens in a turn</h2>
+    <ul class="proj-points reveal">
+      <li data-i18n="k319">no keyboard: you draw your move by hand on the paper grid and the camera does the reading</li>
+      <li data-i18n="k320">camera capture → corner detection → grid mapping → recognised board state</li>
+      <li data-i18n="k321">win / block / center-corner heuristic — it beats careless play</li>
+      <li data-i18n="k322">every round is a real board on paper; state, vision, AI and toolpaths in one program</li>
+    </ul>
+
+    <h2 class="reveal" data-i18n="k323"><span class="step">03</span> Still being tightened</h2>
+    <p class="reveal" data-i18n="k324">Camera stability and full-board corner detection, using the paper more efficiently
+      so a sheet holds more games, and a voice interface — local TTS/STT was too slow and inaccurate, so I'm
+      moving it to ElevenLabs. On the motion side, reducing plotter errors for smoother human–machine
+      interaction.</p>
+
+    <h2 class="reveal" data-i18n="k325"><span class="step">04</span> Gallery</h2>
+    <div class="gallery reveal">
+      <span class="vid-label" data-i18n="k326">▸ the improved version — hand-drawn moves, the machine replies</span>
+      <video class="wide" controls preload="metadata" playsinline poster="../assets/projects/tictactoe-handdrawn-poster.png" src="../assets/projects/tictactoe-handdrawn-demo.mp4"></video>
+      <a class="wide" href="../assets/projects/ttt-drawn-grids.png" target="_blank"><img src="../assets/projects/ttt-drawn-grids.png" alt="Pen plotter with its pen over paper showing three tic-tac-toe boards drawn in ink — the top game in progress, the middle and bottom games complete with X and O marks" loading="lazy"></a>
+      <span class="vid-label" data-i18n="k327">▸ the earlier build — moves typed into the terminal</span>
+      <video class="wide" controls preload="metadata" playsinline src="../assets/projects/tictactoe-demo.mp4"></video>
+      <a class="wide" href="../assets/projects/ttt-terminal.png" target="_blank"><img src="../assets/projects/ttt-terminal.png" alt="Laptop screen showing the earlier terminal-input tic-tac-toe build: move log, the plotter's reply and the win message, with the physical keyboard in front" loading="lazy"></a>
+    </div>
+    <p class="gallery-caption" data-i18n="k052">▸ click any photo to view full-size</p>
+
+    <div class="pager reveal">
+      <a href="pen-plotter.html" data-i18n="k330">← prev · Pen Plotter — Drawing Machine</a>
+      <a class="back" href="../index.html#projects" data-i18n="k054">back to all projects</a>
+      <a href="yolo-lab-parts.html" data-i18n="k331">next · Lab-Parts Dataset &amp; YOLO →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k056">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k332">P-07 / P-11</span>
+  </div>
+</footer>
+
+<script>
+  /* reveal-on-scroll. Two rules learned the hard way:
+     1) threshold must be 0 — a ratio threshold can never be met by a block taller than
+        the viewport (long photo galleries), leaving it stuck at opacity:0 forever;
+     2) no negative bottom rootMargin, and a scroll sweep on top of the observer, so
+        short blocks at the very bottom of the page still reveal. */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  // safety net: catches anything the observer skips during very fast scrolling
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
+  };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+</script>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

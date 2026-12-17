@@ -97,7 +97,7 @@
   .proj-media img{display:block;width:100%;height:auto;transition:transform .35s ease}
   .proj-media a:hover img, a.proj:hover .proj-media img{transform:scale(1.03)}
   .proj-media .wide{grid-column:1/-1}
-  .proj-media video{display:block;width:100%;border:1px solid var(--line);background:#000}
+  .proj-media video{display:block;width:auto;max-width:100%;max-height:480px;margin:0 auto;justify-self:center;border:1px solid var(--line);background:#000}
   .proj-media .vid-label{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
   .proj-points{list-style:none;display:flex;flex-direction:column;gap:7px;margin:2px 0 4px}
   .proj-points li{position:relative;padding-left:15px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.5}
@@ -351,39 +351,60 @@
           <img src="assets/robotics/ar4-photo-4.jpg" alt="AR4 arm drawing on whiteboard — photo 4" loading="lazy">
         </div>
       </a>
-      <!-- ================= P-06 · PEN PLOTTER + TIC-TAC-TOE ================= -->
-      <a class="proj featured reveal" href="projects/pen-plotter-tictactoe.html">
+      <!-- ================= P-06 · PEN PLOTTER — DRAWING MACHINE ================= -->
+      <a class="proj featured reveal" href="projects/pen-plotter.html">
         <div class="proj-body">
           <div class="proj-top"><span class="proj-id">P-06</span><span class="proj-arrow">↗</span></div>
-          <h3>Pen Plotter — Drawing Machine &amp; Tic-Tac-Toe Opponent</h3>
+          <h3>Pen Plotter — Drawing Machine</h3>
           <p>Took the same G-code toolchain that drives the AR4 and pointed it at a desktop pen plotter:
             laptop → serial → stepper motion. Wrote a generator that turns text, logos and vector shapes into
             toolpaths — then pushed it further: feed it any photo and it converts the image into pen strokes
-            and plots full portraits and scenes in ink. And built a game on top of it all. The latest version
-            drops the terminal entirely: you draw your move by hand on the paper board, a camera reads the
-            board and the vision pipeline recognises the mark, and the machine replies by plotting its own
-            move in ink.</p>
+            and plots full portraits and scenes in ink.</p>
           <ul class="proj-points">
-            <li>photo → stippled pen-art: portraits and scenes plotted stroke by stroke in ink</li>
-            <li>no keyboard: hand-drawn move → camera + corner detection → recognised board state</li>
-            <li>win / block / center-corner heuristic — it beats careless play</li>
-            <li>game state, vision, AI and plotting toolpaths in one Python program</li>
+            <li>text, frames &amp; vector shapes → G-code toolpaths plotted cleanly on paper</li>
+            <li>photo → ink: faces as dense hatched strokes, scenes as stippled dots</li>
+            <li>image → stroke conversion → G-code → motion, all automated</li>
           </ul>
           <p class="proj-caption">▸ portrait drawing video + ink drawings alongside · full gallery on the project page →</p>
-          <div class="tags"><span class="tag">G-code</span><span class="tag">Stepper motion</span><span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">Game AI</span><span class="tag">Pen plotter</span></div>
+          <div class="tags"><span class="tag">G-code</span><span class="tag">Stepper motion</span><span class="tag">Python</span><span class="tag">Photo → ink art</span><span class="tag">Pen plotter</span></div>
         </div>
         <div class="proj-media">
           <video class="wide" controls preload="metadata" playsinline poster="assets/projects/plotter-portrait-poster.jpg" src="assets/projects/plotter-portrait-demo.mp4"></video>
           <img src="assets/projects/plotter-portrait-drawn.jpg" alt="Pen plotter portrait — a face drawn in ink on paper from a photo" loading="lazy">
           <img src="assets/projects/plotter-scene-drawn.png" alt="Pen plotter drawing of a castle scene converted from a photo" loading="lazy">
+          <img src="assets/projects/plotter-writing.png" alt="Pen plotter writing Chinese characters in ink on paper" loading="lazy">
           <img src="assets/projects/plotter-machine.png" alt="Pen plotter with pen mounted over paper on the bed" loading="lazy">
         </div>
       </a>
 
-      <!-- ================= P-07 · VISION → DATASET → YOLO ================= -->
-      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
+      <!-- ================= P-07 · TIC-TAC-TOE OPPONENT ================= -->
+      <a class="proj featured reveal" href="projects/tictactoe-opponent.html">
         <div class="proj-body">
           <div class="proj-top"><span class="proj-id">P-07</span><span class="proj-arrow">↗</span></div>
+          <h3>Tic-Tac-Toe Opponent — Hand-Drawn Moves, Plotter Replies</h3>
+          <p>Built a tic-tac-toe game on top of the pen plotter. The first version took moves from a terminal
+            prompt; the latest drops the keyboard entirely — you draw your mark by hand on the paper grid, a
+            camera reads the board and the vision pipeline recognises the move, and the machine evaluates the
+            position and plots its reply in ink: grid lines, marks and the winning stroke all drawn by the plotter.</p>
+          <ul class="proj-points">
+            <li>no keyboard: hand-drawn move → camera + corner detection → recognised board state</li>
+            <li>win / block / center-corner heuristic — it beats careless play</li>
+            <li>game state, vision, AI and plotting toolpaths in one Python program</li>
+          </ul>
+          <p class="proj-caption">▸ hand-drawn demo video + plotted boards alongside · full gallery on the project page →</p>
+          <div class="tags"><span class="tag">Computer vision</span><span class="tag">Game AI</span><span class="tag">G-code</span><span class="tag">Python</span><span class="tag">Pen plotter</span></div>
+        </div>
+        <div class="proj-media">
+          <video class="wide" controls preload="metadata" playsinline poster="assets/projects/tictactoe-handdrawn-poster.png" src="assets/projects/tictactoe-handdrawn-demo.mp4"></video>
+          <img src="assets/projects/ttt-drawn-grids.png" alt="Three tic-tac-toe boards drawn in ink on paper by the pen plotter" loading="lazy">
+          <img src="assets/projects/ttt-terminal.png" alt="Laptop screen showing the earlier terminal-input tic-tac-toe build" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-08 · VISION → DATASET → YOLO ================= -->
+      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-08</span><span class="proj-arrow">↗</span></div>
           <h3>6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO</h3>
           <p>Started with bring-up: an industrial Dahua A5131MG75 GigE camera on the AR4 cell — tuned in
             MVViewer, then a live-preview app written directly on the camera SDK, with a 7 fps → 60+ fps fix
@@ -406,10 +427,10 @@
         </div>
       </a>
 
-      <!-- ================= P-08 · EXAM SOLVER ================= -->
+      <!-- ================= P-09 · EXAM SOLVER ================= -->
       <a class="proj featured reveal" href="projects/exam-solver.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-08</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-09</span><span class="proj-arrow">↗</span></div>
           <h3>Exam Solver — Camera-to-LLM Answering &amp; Grading</h3>
           <p>A program that sits between a paper exam and an LLM. Point a camera at an exam sheet on the desk,
             hit scan, and the picture goes to Kimi: OCR reads the questions, the model works out the solutions,
@@ -432,9 +453,9 @@
         </div>
       </a>
 
-      <!-- ================= P-09 · RASPBERRY PI VOICE ASSISTANT ================= -->
+      <!-- ================= P-10 · RASPBERRY PI VOICE ASSISTANT ================= -->
       <a class="proj wide-card reveal" href="projects/voice-assistant.html">
-        <div class="proj-top"><span class="proj-id">P-09</span><span class="proj-arrow">↗</span></div>
+        <div class="proj-top"><span class="proj-id">P-10</span><span class="proj-arrow">↗</span></div>
         <h3>Raspberry Pi Voice Assistant — Kimi Speech Loop</h3>
         <p>A voice agent that runs entirely on a Raspberry Pi: a USB camera microphone captures speech, the
           Pi transcribes it, sends the text to the Kimi LLM (kimi-k2.6) for understanding and response
@@ -451,17 +472,17 @@
         <img src="assets/projects/pi-voice-terminal.png" alt="The voice assistant running in a terminal on the Raspberry Pi: NEO banner, status bar showing mic ready, Kimi k2.6 and speaker, and a spoken exchange about parallel vs sequential processing and quantization" loading="lazy" style="width:100%;height:auto;margin-top:22px;border:1px solid var(--line);background:#111">
       </a>
 
-      <!-- ================= P-10 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
+      <!-- ================= P-11 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
       <a class="proj featured reveal" href="projects/vision-pick-place.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-10</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-11</span><span class="proj-arrow">↗</span></div>
           <h3>Vision-Guided Pick-and-Place — AR4</h3>
           <p>The capstone that closes the loop from camera to motion, written up as a full 29-page course report. Calibrated the fixed camera with a robust homography (1.55 mm fit / 2.52 mm leave-one-out RMS), locked an ArUco reference when the deploy camera shifted domain, built a custom 3D-printed servo gripper for the grasp, and generated reviewed AR4 HMI programs that picked real objects off the workspace.</p>
           <ul class="proj-points">
             <li>26 checkerboard touch points → RANSAC homography → 2.515 mm leave-one-out RMS</li>
             <li>ArUco ID 2 + confirmed hover pose → six-step HMI pick-and-lift, executed on the physical arm</li>
             <li>3D-printed servo gripper — DS3225 + gear-driven jaws on an Arduino Mega 2560</li>
-            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-07)</li>
+            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-08)</li>
           </ul>
           <p class="proj-caption">▸ full report (PDF) + system, gripper &amp; pick-lift figures on the project page →</p>
           <div class="tags"><span class="tag">AR4</span><span class="tag">Servo gripper</span><span class="tag">ArUco</span><span class="tag">Camera calibration</span><span class="tag">Homography</span><span class="tag">HMI motion</span></div>
@@ -522,7 +543,8 @@
           <p data-i18n="k227">Industrial GigE camera bring-up including a custom SDK preview app; six-class lab-parts dataset
             (100+ annotated images per class) and fine-tuned YOLO detecting live at 0.93–0.98 confidence.
             G-code motion pipelines on the same platform: the arm draws on a whiteboard, a pen plotter turns
-            photos into stippled ink portraits and plays tic-tac-toe against hand-drawn moves read by a camera.
+            text, vector shapes and photos into ink drawings — and plays tic-tac-toe against hand-drawn moves
+            read by a camera.
             On the software side, an exam solver that scans a paper sheet with a camera and lets the Kimi LLM
             answer it — then grades answered sheets like a teacher, marks and all — now being wired to the
             pen plotter to write its answers onto the physical sheet. And a Kimi-powered voice assistant
