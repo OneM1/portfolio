@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="k370">Research — Mouad</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="description" content="Research statement, research questions and publications/reports — vision-guided manipulation, camera calibration and embodied AI on an AR4 arm.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .research-text{max-width:76ch;font-size:17px;color:var(--ink-soft);line-height:1.65;margin-bottom:18px}
+  .research-text strong{color:var(--ink)}
+  .research-list{list-style:none;display:flex;flex-direction:column;gap:14px;max-width:84ch}
+  .research-list li{border-left:2px solid var(--red);padding-left:16px;font-size:16px;color:var(--ink-soft);line-height:1.55}
+  .research-list a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+  .research-note{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);max-width:76ch}
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html" data-i18n="k148">Mouad<span>.</span></a>
+    <ul class="nav-links">
+      <li class="hide-sm" data-i18n="k374"><a href="#statement">01 statement</a></li>
+      <li class="hide-sm" data-i18n="k375"><a href="#questions">02 questions</a></li>
+      <li class="hide-sm" data-i18n="k376"><a href="#publications">03 publications</a></li>
+      <li data-i18n="k377"><a class="nav-cta" href="index.html">← back to site</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="proj-page">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="k371">Research</div>
+    <h1 class="proj-title reveal" data-i18n="k372">Research</h1>
+    <p class="proj-sub reveal" data-i18n="k373">Vision-guided manipulation · camera calibration · embodied AI</p>
+  </div>
+</section>
+
+<section id="statement" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 data-i18n="k378">Research statement</h2></div>
+    <p class="research-text reveal" data-i18n="k379">I'm a master's-by-research student in robotics and embodied AI. My work sits at the boundary between perception and action: getting a robot to localise objects from a fixed camera, map pixels to robot-base coordinates, and act on that estimate with a physical gripper.</p>
+    <p class="research-text reveal" data-i18n="k380">I'm interested in where vision-guided manipulation breaks outside the lab — camera-domain shift, calibration drift and the gap between a strong validation score and a reliable physical system. I want to work on problems where the metric is a real object actually moving. Previously I worked on task-aware LLM quantization for edge devices.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-i18n="k381">Research questions</h2></div>
+    <ul class="research-list">
+      <li class="reveal" data-i18n="k382">How do we map pixels to robot-base coordinates robustly when the deploy camera differs from the training camera?</li>
+      <li class="reveal" data-i18n="k383">How do we turn a detection into a reliable physical grasp — and measure success over logged trial campaigns rather than a single demo?</li>
+      <li class="reveal" data-i18n="k384">What happens to learned perception when compute, lighting and calibration are constrained on real hardware?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2 data-i18n="k385">Publications &amp; Reports</h2></div>
+    <ul class="research-list">
+      <li class="reveal" data-i18n="k386">Vision-Guided Pick-and-Place with an AR4 Robot Arm — 29-page course report, 2026 · <a href="assets/robot-report-vision-guided-pick-and-place.pdf?v=20261217" target="_blank" rel="noopener">PDF</a></li>
+      <li class="reveal" data-i18n="k387">Task-Specific Sensitivity Quantization (TSSQ) — technical report, in preparation</li>
+      <li class="reveal" data-i18n="k388">6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO — technical report, in preparation</li>
+    </ul>
+    <p class="research-note reveal" data-i18n="k391">Preprints and citable DOIs will be added when the reports are released.</p>
+  </div>
+</section>
+
+<section id="artefacts">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2 data-i18n="k389">Data &amp; artefacts</h2></div>
+    <p class="research-text reveal" data-i18n="k390">The 29-page report above links the full methodology, figures and results. The six-class dataset was annotated in Roboflow; calibration figures and reviewed HMI pick-and-lift programs are documented on the project pages.</p>
+    <p class="research-note reveal"><a href="projects/vision-pick-place.html">← vision-guided pick-and-place project</a> · <a href="projects/yolo-lab-parts.html">lab-parts dataset &amp; YOLO →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="k232">© 2026 Mouad. Built by hand, no template.</span>
+    <span data-i18n="k233">Design: grid-first · set in Space Grotesk &amp; JetBrains Mono</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealNow = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((e)=>{ if(e.isIntersecting){ revealNow(e.target); io.unobserve(e.target); }});
+    },{threshold:0});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  const sweepReveal = () => {
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) revealNow(el);
+    });
+  };
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    requestAnimationFrame(() => { sweepQueued = false; sweepReveal(); });
+  };
+  window.addEventListener('scroll', queueSweep, {passive:true});
+  window.addEventListener('resize', queueSweep);
+  window.addEventListener('load', sweepReveal);
+</script>
+<script src="assets/i18n.js"></script>
+<script defer src="assets/umami.js"></script>
+</body>
+</html>

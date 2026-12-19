@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="k147">Mouad — Software Engineer</title>
-<meta name="description" content="Portfolio of Mouad — software engineer: FastAPI backends, RAG pipelines, LLM quantization tooling, and robotics vision on the AR4.">
+<title data-i18n="k147">Mouad — Robotics &amp; Embodied AI Research</title>
+<meta name="description" content="Mouad — robotics and embodied AI research: vision-guided manipulation, camera calibration, fine-tuned detection and pick-and-place on an AR4 arm.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -105,6 +105,7 @@
   .proj.wide-card{grid-column:1/-1;border-left:3px solid var(--red);background:#fff}
   .proj-intro{font-size:16px;color:var(--ink-soft);max-width:74ch;margin:-26px 0 40px}
   .proj-caption{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:8px;letter-spacing:.04em}
+  .qmr{font-family:var(--mono);font-size:11.5px;color:var(--red);line-height:1.55;letter-spacing:.01em;margin:-2px 0 2px}
 
   /* ---------- clickable GitHub card (whole card → repo, image → lightbox) ---------- */
   .gcard{position:relative}
@@ -186,7 +187,9 @@
       <li class="hide-sm" data-i18n="k150"><a href="#projects">02 projects</a></li>
       <li class="hide-sm" data-i18n="k151"><a href="#skills">03 skills</a></li>
       <li class="hide-sm" data-i18n="k152"><a href="#experience">04 experience</a></li>
-      <li data-i18n="k153"><a class="nav-cta" href="#contact">contact →</a></li>
+      <li class="hide-sm" data-i18n="k347"><a href="research.html">05 research</a></li>
+      <li class="hide-sm" data-i18n="k334"><a href="#education">06 education</a></li>
+      <li data-i18n="k153"><a class="nav-cta" href="#contact">07 contact →</a></li>
     </ul>
   </div>
 </nav>
@@ -200,13 +203,11 @@
     <path d="M200 300l100-100" stroke="#A31F34" stroke-width="1.5" opacity=".35"/>
   </svg>
   <div class="wrap">
-    <div class="kicker reveal">Software Engineer — Backend · ML Systems</div>
+    <div class="kicker reveal" data-i18n="k345">Asimov's Three Laws of Robotics</div>
     <!-- headline -->
-    <h1 class="reveal" data-i18n="k154">I build software that <em>ships</em> — and robots that draw.</h1>
+    <h1 class="reveal" data-i18n="k154">I command the code. <em>The machines obey.</em></h1>
     <!-- one-liner -->
-    <p class="hero-sub reveal" data-i18n="k155">Backend and ML engineer in Python: FastAPI services, RAG pipelines, and
-      quantization tooling that gets LLMs onto edge hardware. On the side, I put that software on metal —
-      motion control and vision for a 6-axis AR4 arm.</p>
+    <p class="hero-sub reveal" data-i18n="k348">Robotics &amp; embodied AI research — vision-guided manipulation, camera calibration and edge ML on the AR4 platform.</p>
     <div class="hero-meta reveal">
       <span data-i18n="k156">📍&nbsp; China</span>
       <a href="https://github.com/OneM1" target="_blank" rel="noopener" data-i18n="k157">github.com/OneM1</a>
@@ -222,29 +223,20 @@
     <div class="about-grid">
       <div class="reveal">
         <!-- bio -->
-        <p data-i18n="k161">I'm a software engineer who likes systems where the hard part is making things agree —
-          <strong>API contracts, data schemas, model outputs, and the interfaces between them</strong>.
-          I build with Python and FastAPI on the backend, Vue and React on the front, and spend most of
-          my time in ML pipelines: quantization for edge deployment, retrieval-augmented generation,
-          and computer vision.</p>
-        <p data-i18n="k162">The robotics line on this page started the same way — I wanted to see my software move atoms,
-          not just bits. That turned into G-code motion pipelines, an industrial camera bring-up, and a
-          fine-tuned YOLO detector on a 6-axis AR4 arm. I've since assembled a servo-driven gripper for it
-          (DS3225 high-torque servo, gear-driven jaws), calibrated the workspace with a robust homography, and
-          closed the loop into a demonstrated vision-guided pick-and-lift that picked real objects. Around the
-          same hardware I built an exam-solver that reads a paper sheet with a camera and lets an LLM answer
-          and grade it, and a voice assistant that runs entirely on a Raspberry Pi. Next: a larger USB-camera
-          dataset, a logged repeatability campaign and a validated placement pose.</p>
-        <p data-i18n="k163">Currently looking for <strong>backend / ML engineering roles</strong> where I can own systems end-to-end.</p>
+        <p data-i18n="k349">I'm a master's-by-research student in robotics and embodied AI. My work sits at the boundary between perception and action: localising objects from a fixed camera, mapping pixels to robot-base coordinates, and acting on that estimate with a physical gripper.</p>
+        <p data-i18n="k350">I'm specifically interested in where vision-guided manipulation breaks outside the lab — camera-domain shift, calibration drift, and the gap between a strong validation score and a reliable physical system. The metric I care about is a real object actually moving.</p>
+        <p data-i18n="k351">Before this I worked on task-aware LLM quantization for edge devices, document-compliance systems and retrieval-augmented generation — software that had to survive real constraints.</p>
+
+
       </div>
       <div class="facts reveal">
         <h3 data-i18n="k164">Quick facts</h3>
         <dl>
-          <div class="fact"><dt>focus</dt><dd>Backend · ML systems</dd></div>
-          <div class="fact"><dt>core stack</dt><dd>Python · FastAPI · Postgres</dd></div>
-          <div class="fact"><dt>ml work</dt><dd>RAG · quantization · YOLO · voice agents</dd></div>
-          <div class="fact"><dt>side track</dt><dd>AR4 robotics &amp; vision</dd></div>
-          <div class="fact"><dt>status</dt><dd>Open to backend / ML roles</dd></div>
+          <div class="fact"><dt>focus</dt><dd data-i18n="k352">Vision-guided manipulation · Robot perception · Edge ML</dd></div>
+          <div class="fact"><dt>core stack</dt><dd data-i18n="k353">Python · PyTorch · OpenCV · G-code</dd></div>
+          <div class="fact"><dt>ml work</dt><dd data-i18n="k354">YOLO fine-tuning · RANSAC calibration · LLMs on edge</dd></div>
+          <div class="fact"><dt>current work</dt><dd data-i18n="k355">AR4 pick-and-lift · 3D-printed gripper · 29-page report</dd></div>
+          <div class="fact"><dt>status</dt><dd data-i18n="k356">Open to robotics / embodied-AI research &amp; R&amp;D roles</dd></div>
         </dl>
       </div>
     </div>
@@ -255,15 +247,180 @@
 <section id="projects" class="alt">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num" data-i18n="k165">02</span><h2 data-i18n="k166">Selected Projects</h2></div>
-    <p class="proj-intro reveal" data-i18n="k167">Software first — backend, ML systems and applied AI. The robotics line below is where that software meets hardware.</p>
+    <p class="proj-intro reveal" data-i18n="k167">Robotics, vision and applied AI first — where software meets hardware. The backend and ML systems work follows.</p>
     <div class="proj-grid">
+      <!-- ★ REAL PROJECT — Whiteboard Drawing Robot (AR4). Full gallery + demo video on the project page. -->
+      <a class="proj featured reveal" href="projects/whiteboard-drawing-robot.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-05</span><span class="proj-arrow">↗</span></div>
+          <h3>Whiteboard Drawing Robot — AR4</h3>
+          <p class="qmr" data-i18n="k358">Question → Can a 6-axis arm draw clean vector art? · Method → SVG → jscut CAM → G-code → AR4 motion · Result → portraits, cartoons and text drawn on a whiteboard</p>
+          <p>End-to-end robotic art pipeline on an Annin Robotics AR4: SVG artwork → jscut CAM toolpaths →
+            G-code → 6-axis motion control with a marker end-effector. The arm autonomously draws portraits,
+            cartoons, and text on a whiteboard — turning an image into clean strokes on paper.</p>
+          <p class="proj-caption">▸ 4 photos + demo video on the project page →</p>
+          <div class="tags"><span class="tag">Robotics</span><span class="tag">AR4</span><span class="tag">G-code</span><span class="tag">jscut</span><span class="tag">Kinematics</span></div>
+        </div>
+        <div class="proj-media" id="ar4-gallery">
+          <img src="assets/robotics/ar4-photo-1.jpg" alt="AR4 arm drawing on whiteboard — photo 1" loading="lazy">
+          <img src="assets/robotics/ar4-photo-2.jpg" alt="AR4 arm drawing on whiteboard — photo 2" loading="lazy">
+          <img src="assets/robotics/ar4-photo-3.jpg" alt="AR4 arm drawing on whiteboard — photo 3" loading="lazy">
+          <img src="assets/robotics/ar4-photo-4.jpg" alt="AR4 arm drawing on whiteboard — photo 4" loading="lazy">
+        </div>
+      </a>
+      <!-- ================= P-06 · PEN PLOTTER — DRAWING MACHINE ================= -->
+      <a class="proj featured reveal" href="projects/pen-plotter.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-06</span><span class="proj-arrow">↗</span></div>
+          <h3>Pen Plotter — Drawing Machine</h3>
+          <p class="qmr" data-i18n="k359">Question → Can photo detail survive a pen? · Method → image → hatch/stipple strokes → G-code → stepper plotter · Result → full portraits and scenes in ink</p>
+          <p>Took the same G-code toolchain that drives the AR4 and pointed it at a desktop pen plotter:
+            laptop → serial → stepper motion. Wrote a generator that turns text, logos and vector shapes into
+            toolpaths — then pushed it further: feed it any photo and it converts the image into pen strokes
+            and plots full portraits and scenes in ink.</p>
+          <ul class="proj-points">
+            <li>text, frames &amp; vector shapes → G-code toolpaths plotted cleanly on paper</li>
+            <li>photo → ink: faces as dense hatched strokes, scenes as stippled dots</li>
+            <li>image → stroke conversion → G-code → motion, all automated</li>
+          </ul>
+          <p class="proj-caption">▸ portrait drawing video + ink drawings alongside · full gallery on the project page →</p>
+          <div class="tags"><span class="tag">G-code</span><span class="tag">Stepper motion</span><span class="tag">Python</span><span class="tag">Photo → ink art</span><span class="tag">Pen plotter</span></div>
+        </div>
+        <div class="proj-media">
+          <video class="wide" controls preload="metadata" playsinline poster="assets/projects/plotter-portrait-poster.jpg" src="assets/projects/plotter-portrait-demo.mp4"></video>
+          <img src="assets/projects/plotter-portrait-drawn.jpg" alt="Pen plotter portrait — a face drawn in ink on paper from a photo" loading="lazy">
+          <img src="assets/projects/plotter-scene-drawn.png" alt="Pen plotter drawing of a castle scene converted from a photo" loading="lazy">
+          <img src="assets/projects/plotter-machine.png" alt="Pen plotter with pen mounted over paper on the bed" loading="lazy">
+        </div>
+      </a>
 
-      <!-- ================= P-01 · TSSQ ================= -->
+      <!-- ================= P-07 · TIC-TAC-TOE OPPONENT ================= -->
+      <a class="proj featured reveal" href="projects/tictactoe-opponent.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-07</span><span class="proj-arrow">↗</span></div>
+          <h3>Tic-Tac-Toe Opponent — Hand-Drawn Moves, Plotter Replies</h3>
+          <p class="qmr" data-i18n="k360">Question → Can a machine read a hand-drawn move? · Method → camera + corner detection → board state → game AI → plotted reply · Result → games played entirely on paper</p>
+          <p>Built a tic-tac-toe game on top of the pen plotter. The first version took moves from a terminal
+            prompt; the latest drops the keyboard entirely — you draw your mark by hand on the paper grid, a
+            camera reads the board and the vision pipeline recognises the move, and the machine evaluates the
+            position and plots its reply in ink: grid lines, marks and the winning stroke all drawn by the plotter.</p>
+          <ul class="proj-points">
+            <li>no keyboard: hand-drawn move → camera + corner detection → recognised board state</li>
+            <li>win / block / center-corner heuristic — it beats careless play</li>
+            <li>game state, vision, AI and plotting toolpaths in one Python program</li>
+          </ul>
+          <p class="proj-caption">▸ hand-drawn demo video + plotted boards alongside · full gallery on the project page →</p>
+          <div class="tags"><span class="tag">Computer vision</span><span class="tag">Game AI</span><span class="tag">G-code</span><span class="tag">Python</span><span class="tag">Pen plotter</span></div>
+        </div>
+        <div class="proj-media">
+          <video class="wide" controls preload="metadata" playsinline poster="assets/projects/tictactoe-handdrawn-poster.png" src="assets/projects/tictac.mp4"></video>
+          <img src="assets/projects/ttt-drawn-grids.png" alt="Three tic-tac-toe boards drawn in ink on paper by the pen plotter" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-08 · VISION → DATASET → YOLO ================= -->
+      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-08</span><span class="proj-arrow">↗</span></div>
+          <h3>6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO</h3>
+          <p class="qmr" data-i18n="k361">Question → Does a pretrained detector know lab parts? · Method → GigE capture → 6-class Roboflow dataset → fine-tuned YOLO · Result → live detections at 0.93–0.98 confidence</p>
+          <p>Started with bring-up: an industrial Dahua A5131MG75 GigE camera on the AR4 cell — tuned in
+            MVViewer, then a live-preview app written directly on the camera SDK, with a 7 fps → 60+ fps fix
+            by moving to a direct Ethernet link. The pretrained YOLO only knew its own classes, so I built
+            the dataset it was missing: six lab-part classes, 100+ images each, annotated in Roboflow — then
+            fine-tuned YOLO on them and re-tested live.</p>
+          <ul class="proj-points">
+            <li>camera: mono 1280×1024 · own SDK preview app · 60+ fps after the cabling fix</li>
+            <li>6 classes · 100+ images per class · Roboflow annotation</li>
+            <li>live detections at 0.93–0.98 confidence after fine-tuning</li>
+          </ul>
+          <p class="proj-caption">▸ camera bring-up, annotation, training &amp; detections — full story on the project page →</p>
+          <div class="tags"><span class="tag">GigE Vision</span><span class="tag">Dahua SDK</span><span class="tag">YOLO</span><span class="tag">Roboflow</span><span class="tag">Python</span></div>
+        </div>
+        <div class="proj-media">
+          <img src="assets/projects/yolo-detect-four-objects.png" alt="Live YOLO frame detecting four objects at once — transistor, resistor, tiny breadboard and ultrasonic sensor" loading="lazy">
+          <img src="assets/projects/roboflow-annotation.png" alt="Roboflow annotation view with an ultrasonic sensor outlined as a polygon" loading="lazy">
+          <img src="assets/projects/yolo-training-curves.png" alt="Training and validation box / class loss curves" loading="lazy">
+          <img src="assets/projects/yolo-detect-breadboard.png" alt="Fine-tuned model detecting a tiny breadboard at 0.98 confidence" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-09 · EXAM SOLVER ================= -->
+      <a class="proj featured reveal" href="projects/exam-solver.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-09</span><span class="proj-arrow">↗</span></div>
+          <h3>Exam Solver — Camera-to-LLM Answering &amp; Grading</h3>
+          <p class="qmr" data-i18n="k362">Question → Can an LLM solve and grade a paper sheet? · Method → camera → Kimi OCR → solve/grade → marked sheet + JSON report · Result → 10/10, grade A on a demo quiz</p>
+          <p>A program that sits between a paper exam and an LLM. Point a camera at an exam sheet on the desk,
+            hit scan, and the picture goes to Kimi: OCR reads the questions, the model works out the solutions,
+            and the run produces an annotated exam preview, a structured exam plan (JSON) and a solve report.
+            Flip to grading mode, put in an answered sheet, and it checks every question like a teacher —
+            marking the paper and returning score, grade and a full report.</p>
+          <ul class="proj-points">
+            <li>scan mode: camera capture → Kimi OCR → solved sheet + exam plan JSON + report</li>
+            <li>grade mode: checks answers question by question → marked sheet, score, letter grade, report</li>
+            <li>demo run graded an algorithms quiz at 10/10 · 100% · grade A</li>
+            <li>in progress: wiring the solver to the pen plotter so it writes answers onto the physical sheet</li>
+          </ul>
+          <p class="proj-caption">▸ camera view + graded sheet alongside · full story on the project page →</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LLM (Kimi)</span><span class="tag">OCR</span><span class="tag">Computer vision</span><span class="tag">GUI</span></div>
+        </div>
+        <div class="proj-media">
+          <img src="assets/projects/exam-camera-view.png" alt="Camera view of an algorithms exam sheet on a clipboard, ready to scan" loading="lazy">
+          <img src="assets/projects/exam-graded-sheet.png" alt="The same exam sheet after grading — marked with a 100% score like a teacher would" loading="lazy">
+          <img src="assets/projects/exam-grade-output.png" alt="Grading output: total 10.0/10.0, grade A, with marked PNG, markdown report and JSON" loading="lazy">
+        </div>
+      </a>
+
+      <!-- ================= P-10 · RASPBERRY PI VOICE ASSISTANT ================= -->
+      <a class="proj wide-card reveal" href="projects/voice-assistant.html">
+        <div class="proj-top"><span class="proj-id">P-10</span><span class="proj-arrow">↗</span></div>
+        <h3>Raspberry Pi Voice Assistant — Kimi Speech Loop</h3>
+          <p class="qmr" data-i18n="k363">Question → Can speech-to-LLM-to-speech run on-device? · Method → Pi mic → ASR → Kimi k2.6 → TTS · Result → full loop verified on Raspberry Pi</p>
+        <p>A voice agent that runs entirely on a Raspberry Pi: a USB camera microphone captures speech, the
+          Pi transcribes it, sends the text to the Kimi LLM (kimi-k2.6) for understanding and response
+          generation, and speaks the answer back through a speaker — the full speech-to-LLM-to-speech loop on
+          real edge hardware, in a terminal interface with live listening / transcribing / thinking status
+          indicators.</p>
+        <ul class="proj-points">
+          <li>full loop verified end-to-end on the Pi: mic → transcription → Kimi LLM → spoken reply</li>
+          <li>press-to-talk (V), clear chat (C), quit (Q) controls · live status per state</li>
+          <li>next: lower latency, hands-free wake-word mode, purpose-built apps on top of the agent</li>
+        </ul>
+        <p class="proj-caption">▸ a real session on the Pi — voice in, spoken answer out · loop diagram and full story on the project page →</p>
+        <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Kimi LLM (kimi-k2.6)</span><span class="tag">ASR / TTS</span><span class="tag">Edge</span></div>
+        <img src="assets/projects/pi-voice-terminal.png" alt="The voice assistant running in a terminal on the Raspberry Pi: NEO banner, status bar showing mic ready, Kimi k2.6 and speaker, and a spoken exchange about parallel vs sequential processing and quantization" loading="lazy" style="width:100%;height:auto;margin-top:22px;border:1px solid var(--line);background:#111">
+      </a>
+
+      <!-- ================= P-11 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
+      <a class="proj featured reveal" href="projects/vision-pick-place.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-11</span><span class="proj-arrow">↗</span></div>
+          <h3>Vision-Guided Pick-and-Place — AR4</h3>
+          <p class="qmr" data-i18n="k364">Question → Can a camera guide a gripper to a real part? · Method → 26-point RANSAC homography → ArUco reference → HMI pick-and-lift · Result → 2.515 mm LOO RMS; picks executed on the arm</p>
+          <p>The capstone that closes the loop from camera to motion, written up as a full 29-page course report. Calibrated the fixed camera with a robust homography (1.55 mm fit / 2.52 mm leave-one-out RMS), locked an ArUco reference when the deploy camera shifted domain, built a custom 3D-printed servo gripper for the grasp, and generated reviewed AR4 HMI programs that picked real objects off the workspace.</p>
+          <ul class="proj-points">
+            <li>26 checkerboard touch points → RANSAC homography → 2.515 mm leave-one-out RMS</li>
+            <li>ArUco ID 2 + confirmed hover pose → six-step HMI pick-and-lift, executed on the physical arm</li>
+            <li>3D-printed servo gripper — DS3225 + gear-driven jaws on an Arduino Mega 2560</li>
+            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-08)</li>
+          </ul>
+          <p class="proj-caption">▸ full report (PDF) + system, gripper &amp; pick-lift figures on the project page →</p>
+          <div class="tags"><span class="tag">AR4</span><span class="tag">Servo gripper</span><span class="tag">ArUco</span><span class="tag">Camera calibration</span><span class="tag">Homography</span><span class="tag">HMI motion</span></div>
+        </div>
+        <div class="proj-media">
+          <img class="wide" src="assets/projects/ar4-vps-system.png" alt="Overall vision-guided system: camera, AR4 arm, 3D-printed gripper, checkerboard and computer" loading="lazy">
+          <img src="assets/projects/gripper-ar4-assembled.png" alt="3D-printed servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
+          <img src="assets/projects/ar4-vps-aruco-detection.png" alt="ArUco ID 2 detection with mapped robot coordinates in the capture window" loading="lazy">
+          <img src="assets/projects/ar4-vps-pick-lift.png" alt="Four-stage pick-and-lift sequence: hover, descent, grasp and lift" loading="lazy">
+        </div>
+      </a>      <!-- ================= P-01 · TSSQ ================= -->
       <div class="proj featured reveal gcard">
         <div class="proj-body">
           <div class="proj-top"><span class="proj-id" data-i18n="k168">P-01</span>
             <a class="proj-arrow" href="https://github.com/OneM1/TSSQ" target="_blank" rel="noopener" aria-label="TSSQ on GitHub">↗</a></div>
           <h3 class="proj-title" data-i18n="k169"><a href="https://github.com/OneM1/TSSQ" target="_blank" rel="noopener">TSSQ — Task-Specific Sensitivity Quantization</a></h3>
+          <p class="qmr" data-i18n="k365">Question → Should every layer use the same bit-width? · Method → task-loss profiling → greedy bit allocation → mixed-precision export · Result → ~5× memory cut at 3.3 avg bits</p>
           <p data-i18n="k170">A framework for edge deployment of LLMs. Instead of one uniform bit-width, TSSQ profiles how much
             task accuracy each transformer layer loses at each precision, then a greedy allocator spends the
             bit budget where it actually buys accuracy — and exports the mixed-precision model to GGUF, ONNX
@@ -292,6 +449,7 @@
           <div class="proj-top"><span class="proj-id" data-i18n="k180">P-02</span>
             <a class="proj-arrow" href="https://github.com/OneM1/shipper" target="_blank" rel="noopener" aria-label="Shipper on GitHub">↗</a></div>
           <h3 class="proj-title" data-i18n="k181"><a href="https://github.com/OneM1/shipper" target="_blank" rel="noopener">Shipper — Document Compliance Checker</a></h3>
+          <p class="qmr" data-i18n="k366">Question → Can export docs be checked before shipment? · Method → OCR/LLM extraction → Pydantic cross-document rules → bilingual PDF · Result → errors caught with actionable reports</p>
           <p data-i18n="k182">FastAPI + React service that catches export-documentation errors before shipments leave port.
             Upload an invoice and packing list; OCR + LLM extraction pulls the key fields, a Pydantic v2
             validation engine checks HS codes, values and consignee data, cross-document rules enforce
@@ -318,6 +476,7 @@
       <a class="proj reveal" href="https://github.com/OneM1/knowledge-ai-rag" target="_blank" rel="noopener">
         <div class="proj-top"><span class="proj-id">P-03</span><span class="proj-arrow">↗</span></div>
         <h3>Knowledge AI — RAG Over Private Documents</h3>
+        <p class="qmr" data-i18n="k367">Question → Can answers be grounded in private files? · Method → PDF/DOCX/CSV → Pinecone → Gemini with source attribution · Result → checkable answers with cited sources</p>
         <p>Retrieval-augmented generation over your own files: PDF, DOCX, CSV and Excel ingested into a
           Pinecone vector store, HuggingFace embeddings, Gemini for grounded answers — with source
           attribution on every response so claims are checkable.</p>
@@ -328,170 +487,13 @@
       <a class="proj reveal" href="https://github.com/OneM1/Fastapi" target="_blank" rel="noopener">
         <div class="proj-top"><span class="proj-id">P-04</span><span class="proj-arrow">↗</span></div>
         <h3>Full-Stack Blog — FastAPI + Vue 3</h3>
+        <p class="qmr" data-i18n="k368">Question → Can one stack cover a full blog? · Method → FastAPI + SQLModel + JWT → Vue 3 client · Result → working auth, posts, voting and search</p>
         <p>Complete blog platform: JWT auth with bcrypt hashing, SQLModel ORM on PostgreSQL, Alembic
           migrations, users / posts / voting REST API with pagination and search — plus a Vue 3
           Composition-API frontend speaking to it over Axios.</p>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLModel</span><span class="tag">JWT</span><span class="tag">Vue 3</span></div>
       </a>
-      <!-- ★ REAL PROJECT — Whiteboard Drawing Robot (AR4). Full gallery + demo video on the project page. -->
-      <a class="proj featured reveal" href="projects/whiteboard-drawing-robot.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-05</span><span class="proj-arrow">↗</span></div>
-          <h3>Whiteboard Drawing Robot — AR4</h3>
-          <p>End-to-end robotic art pipeline on an Annin Robotics AR4: SVG artwork → jscut CAM toolpaths →
-            G-code → 6-axis motion control with a marker end-effector. The arm autonomously draws portraits,
-            cartoons, and text on a whiteboard — turning an image into clean strokes on paper.</p>
-          <p class="proj-caption">▸ 4 photos + demo video on the project page →</p>
-          <div class="tags"><span class="tag">Robotics</span><span class="tag">AR4</span><span class="tag">G-code</span><span class="tag">jscut</span><span class="tag">Kinematics</span></div>
-        </div>
-        <div class="proj-media" id="ar4-gallery">
-          <img src="assets/robotics/ar4-photo-1.jpg" alt="AR4 arm drawing on whiteboard — photo 1" loading="lazy">
-          <img src="assets/robotics/ar4-photo-2.jpg" alt="AR4 arm drawing on whiteboard — photo 2" loading="lazy">
-          <img src="assets/robotics/ar4-photo-3.jpg" alt="AR4 arm drawing on whiteboard — photo 3" loading="lazy">
-          <img src="assets/robotics/ar4-photo-4.jpg" alt="AR4 arm drawing on whiteboard — photo 4" loading="lazy">
-        </div>
-      </a>
-      <!-- ================= P-06 · PEN PLOTTER — DRAWING MACHINE ================= -->
-      <a class="proj featured reveal" href="projects/pen-plotter.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-06</span><span class="proj-arrow">↗</span></div>
-          <h3>Pen Plotter — Drawing Machine</h3>
-          <p>Took the same G-code toolchain that drives the AR4 and pointed it at a desktop pen plotter:
-            laptop → serial → stepper motion. Wrote a generator that turns text, logos and vector shapes into
-            toolpaths — then pushed it further: feed it any photo and it converts the image into pen strokes
-            and plots full portraits and scenes in ink.</p>
-          <ul class="proj-points">
-            <li>text, frames &amp; vector shapes → G-code toolpaths plotted cleanly on paper</li>
-            <li>photo → ink: faces as dense hatched strokes, scenes as stippled dots</li>
-            <li>image → stroke conversion → G-code → motion, all automated</li>
-          </ul>
-          <p class="proj-caption">▸ portrait drawing video + ink drawings alongside · full gallery on the project page →</p>
-          <div class="tags"><span class="tag">G-code</span><span class="tag">Stepper motion</span><span class="tag">Python</span><span class="tag">Photo → ink art</span><span class="tag">Pen plotter</span></div>
-        </div>
-        <div class="proj-media">
-          <video class="wide" controls preload="metadata" playsinline poster="assets/projects/plotter-portrait-poster.jpg" src="assets/projects/plotter-portrait-demo.mp4"></video>
-          <img src="assets/projects/plotter-portrait-drawn.jpg" alt="Pen plotter portrait — a face drawn in ink on paper from a photo" loading="lazy">
-          <img src="assets/projects/plotter-scene-drawn.png" alt="Pen plotter drawing of a castle scene converted from a photo" loading="lazy">
-          <img src="assets/projects/plotter-machine.png" alt="Pen plotter with pen mounted over paper on the bed" loading="lazy">
-        </div>
-      </a>
 
-      <!-- ================= P-07 · TIC-TAC-TOE OPPONENT ================= -->
-      <a class="proj featured reveal" href="projects/tictactoe-opponent.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-07</span><span class="proj-arrow">↗</span></div>
-          <h3>Tic-Tac-Toe Opponent — Hand-Drawn Moves, Plotter Replies</h3>
-          <p>Built a tic-tac-toe game on top of the pen plotter. The first version took moves from a terminal
-            prompt; the latest drops the keyboard entirely — you draw your mark by hand on the paper grid, a
-            camera reads the board and the vision pipeline recognises the move, and the machine evaluates the
-            position and plots its reply in ink: grid lines, marks and the winning stroke all drawn by the plotter.</p>
-          <ul class="proj-points">
-            <li>no keyboard: hand-drawn move → camera + corner detection → recognised board state</li>
-            <li>win / block / center-corner heuristic — it beats careless play</li>
-            <li>game state, vision, AI and plotting toolpaths in one Python program</li>
-          </ul>
-          <p class="proj-caption">▸ hand-drawn demo video + plotted boards alongside · full gallery on the project page →</p>
-          <div class="tags"><span class="tag">Computer vision</span><span class="tag">Game AI</span><span class="tag">G-code</span><span class="tag">Python</span><span class="tag">Pen plotter</span></div>
-        </div>
-        <div class="proj-media">
-          <video class="wide" controls preload="metadata" playsinline poster="assets/projects/tictactoe-handdrawn-poster.png" src="assets/projects/tictac.mp4"></video>
-          <img src="assets/projects/ttt-drawn-grids.png" alt="Three tic-tac-toe boards drawn in ink on paper by the pen plotter" loading="lazy">
-        </div>
-      </a>
-
-      <!-- ================= P-08 · VISION → DATASET → YOLO ================= -->
-      <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-08</span><span class="proj-arrow">↗</span></div>
-          <h3>6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO</h3>
-          <p>Started with bring-up: an industrial Dahua A5131MG75 GigE camera on the AR4 cell — tuned in
-            MVViewer, then a live-preview app written directly on the camera SDK, with a 7 fps → 60+ fps fix
-            by moving to a direct Ethernet link. The pretrained YOLO only knew its own classes, so I built
-            the dataset it was missing: six lab-part classes, 100+ images each, annotated in Roboflow — then
-            fine-tuned YOLO on them and re-tested live.</p>
-          <ul class="proj-points">
-            <li>camera: mono 1280×1024 · own SDK preview app · 60+ fps after the cabling fix</li>
-            <li>6 classes · 100+ images per class · Roboflow annotation</li>
-            <li>live detections at 0.93–0.98 confidence after fine-tuning</li>
-          </ul>
-          <p class="proj-caption">▸ camera bring-up, annotation, training &amp; detections — full story on the project page →</p>
-          <div class="tags"><span class="tag">GigE Vision</span><span class="tag">Dahua SDK</span><span class="tag">YOLO</span><span class="tag">Roboflow</span><span class="tag">Python</span></div>
-        </div>
-        <div class="proj-media">
-          <img src="assets/projects/yolo-detect-four-objects.png" alt="Live YOLO frame detecting four objects at once — transistor, resistor, tiny breadboard and ultrasonic sensor" loading="lazy">
-          <img src="assets/projects/roboflow-annotation.png" alt="Roboflow annotation view with an ultrasonic sensor outlined as a polygon" loading="lazy">
-          <img src="assets/projects/yolo-training-curves.png" alt="Training and validation box / class loss curves" loading="lazy">
-          <img src="assets/projects/yolo-detect-breadboard.png" alt="Fine-tuned model detecting a tiny breadboard at 0.98 confidence" loading="lazy">
-        </div>
-      </a>
-
-      <!-- ================= P-09 · EXAM SOLVER ================= -->
-      <a class="proj featured reveal" href="projects/exam-solver.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-09</span><span class="proj-arrow">↗</span></div>
-          <h3>Exam Solver — Camera-to-LLM Answering &amp; Grading</h3>
-          <p>A program that sits between a paper exam and an LLM. Point a camera at an exam sheet on the desk,
-            hit scan, and the picture goes to Kimi: OCR reads the questions, the model works out the solutions,
-            and the run produces an annotated exam preview, a structured exam plan (JSON) and a solve report.
-            Flip to grading mode, put in an answered sheet, and it checks every question like a teacher —
-            marking the paper and returning score, grade and a full report.</p>
-          <ul class="proj-points">
-            <li>scan mode: camera capture → Kimi OCR → solved sheet + exam plan JSON + report</li>
-            <li>grade mode: checks answers question by question → marked sheet, score, letter grade, report</li>
-            <li>demo run graded an algorithms quiz at 10/10 · 100% · grade A</li>
-            <li>in progress: wiring the solver to the pen plotter so it writes answers onto the physical sheet</li>
-          </ul>
-          <p class="proj-caption">▸ camera view + graded sheet alongside · full story on the project page →</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">LLM (Kimi)</span><span class="tag">OCR</span><span class="tag">Computer vision</span><span class="tag">GUI</span></div>
-        </div>
-        <div class="proj-media">
-          <img src="assets/projects/exam-camera-view.png" alt="Camera view of an algorithms exam sheet on a clipboard, ready to scan" loading="lazy">
-          <img src="assets/projects/exam-graded-sheet.png" alt="The same exam sheet after grading — marked with a 100% score like a teacher would" loading="lazy">
-          <img src="assets/projects/exam-grade-output.png" alt="Grading output: total 10.0/10.0, grade A, with marked PNG, markdown report and JSON" loading="lazy">
-        </div>
-      </a>
-
-      <!-- ================= P-10 · RASPBERRY PI VOICE ASSISTANT ================= -->
-      <a class="proj wide-card reveal" href="projects/voice-assistant.html">
-        <div class="proj-top"><span class="proj-id">P-10</span><span class="proj-arrow">↗</span></div>
-        <h3>Raspberry Pi Voice Assistant — Kimi Speech Loop</h3>
-        <p>A voice agent that runs entirely on a Raspberry Pi: a USB camera microphone captures speech, the
-          Pi transcribes it, sends the text to the Kimi LLM (kimi-k2.6) for understanding and response
-          generation, and speaks the answer back through a speaker — the full speech-to-LLM-to-speech loop on
-          real edge hardware, in a terminal interface with live listening / transcribing / thinking status
-          indicators.</p>
-        <ul class="proj-points">
-          <li>full loop verified end-to-end on the Pi: mic → transcription → Kimi LLM → spoken reply</li>
-          <li>press-to-talk (V), clear chat (C), quit (Q) controls · live status per state</li>
-          <li>next: lower latency, hands-free wake-word mode, purpose-built apps on top of the agent</li>
-        </ul>
-        <p class="proj-caption">▸ a real session on the Pi — voice in, spoken answer out · loop diagram and full story on the project page →</p>
-        <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Kimi LLM (kimi-k2.6)</span><span class="tag">ASR / TTS</span><span class="tag">Edge</span></div>
-        <img src="assets/projects/pi-voice-terminal.png" alt="The voice assistant running in a terminal on the Raspberry Pi: NEO banner, status bar showing mic ready, Kimi k2.6 and speaker, and a spoken exchange about parallel vs sequential processing and quantization" loading="lazy" style="width:100%;height:auto;margin-top:22px;border:1px solid var(--line);background:#111">
-      </a>
-
-      <!-- ================= P-11 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
-      <a class="proj featured reveal" href="projects/vision-pick-place.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-11</span><span class="proj-arrow">↗</span></div>
-          <h3>Vision-Guided Pick-and-Place — AR4</h3>
-          <p>The capstone that closes the loop from camera to motion, written up as a full 29-page course report. Calibrated the fixed camera with a robust homography (1.55 mm fit / 2.52 mm leave-one-out RMS), locked an ArUco reference when the deploy camera shifted domain, built a custom 3D-printed servo gripper for the grasp, and generated reviewed AR4 HMI programs that picked real objects off the workspace.</p>
-          <ul class="proj-points">
-            <li>26 checkerboard touch points → RANSAC homography → 2.515 mm leave-one-out RMS</li>
-            <li>ArUco ID 2 + confirmed hover pose → six-step HMI pick-and-lift, executed on the physical arm</li>
-            <li>3D-printed servo gripper — DS3225 + gear-driven jaws on an Arduino Mega 2560</li>
-            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-08)</li>
-          </ul>
-          <p class="proj-caption">▸ full report (PDF) + system, gripper &amp; pick-lift figures on the project page →</p>
-          <div class="tags"><span class="tag">AR4</span><span class="tag">Servo gripper</span><span class="tag">ArUco</span><span class="tag">Camera calibration</span><span class="tag">Homography</span><span class="tag">HMI motion</span></div>
-        </div>
-        <div class="proj-media">
-          <img class="wide" src="assets/projects/ar4-vps-system.png" alt="Overall vision-guided system: camera, AR4 arm, 3D-printed gripper, checkerboard and computer" loading="lazy">
-          <img src="assets/projects/gripper-ar4-assembled.png" alt="3D-printed servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
-          <img src="assets/projects/ar4-vps-aruco-detection.png" alt="ArUco ID 2 detection with mapped robot coordinates in the capture window" loading="lazy">
-          <img src="assets/projects/ar4-vps-pick-lift.png" alt="Four-stage pick-and-lift sequence: hover, descent, grasp and lift" loading="lazy">
-        </div>
-      </a>
     </div>
   </div>
 </section>
@@ -523,21 +525,10 @@
     <div class="sec-head reveal"><span class="sec-num" data-i18n="k220">04</span><h2 data-i18n="k221">Experience</h2></div>
     <div class="timeline">
       <div class="job reveal">
-        <div class="job-when">2026 — Present</div>
-        <div>
-          <h3 data-i18n="k222">Independent Software Projects <span>· open source</span></h3>
-          <span class="tag-inline" data-i18n="k223">backend · ml · applied ai</span>
-          <p data-i18n="k224">Built TSSQ, an LLM quantization framework with task-aware per-layer bit allocation; Shipper, a
-            FastAPI + React document-compliance checker with OCR/LLM extraction and bilingual PDF reports;
-            Knowledge AI, a RAG system over private documents with source attribution; and a full-stack
-            FastAPI + Vue 3 blog platform. All open source at github.com/OneM1.</p>
-        </div>
-      </div>
-      <div class="job reveal">
         <div class="job-when">Oct 2026 — Present</div>
         <div>
-          <h3 data-i18n="k225">Robotics &amp; Computer Vision <span>· AR4 platform — side track</span></h3>
-          <span class="tag-inline" data-i18n="k226">cv · dataset · motion · llm apps</span>
+          <h3 data-i18n="k225">Robotics &amp; Computer Vision <span>· AR4 platform — research focus</span></h3>
+          <span class="tag-inline" data-i18n="k357">calibration · manipulation · embodied ai</span>
           <p data-i18n="k227">Industrial GigE camera bring-up including a custom SDK preview app; six-class lab-parts dataset
             (100+ annotated images per class) and fine-tuned YOLO detecting live at 0.93–0.98 confidence.
             G-code motion pipelines on the same platform: the arm draws on a whiteboard, a pen plotter turns
@@ -551,6 +542,43 @@
             complete, awaiting wrist-flange mounting and grasp testing for pick-and-place.</p>
         </div>
       </div>
+      <div class="job reveal">
+        <div class="job-when">2026 — Present</div>
+        <div>
+          <h3 data-i18n="k222">Independent Software Projects <span>· open source</span></h3>
+          <span class="tag-inline" data-i18n="k223">backend · ml · applied ai</span>
+          <p data-i18n="k224">Built TSSQ, an LLM quantization framework with task-aware per-layer bit allocation; Shipper, a
+            FastAPI + React document-compliance checker with OCR/LLM extraction and bilingual PDF reports;
+            Knowledge AI, a RAG system over private documents with source attribution; and a full-stack
+            FastAPI + Vue 3 blog platform. All open source at github.com/OneM1.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num" data-i18n="k337">05</span><h2 data-i18n="k338">Education</h2></div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-when" data-i18n="k339">B.Sc.</div>
+        <div>
+          <h3 data-i18n="k340">Computer Science</h3>
+          <span class="tag-inline" data-i18n="k341">foundations</span>
+          <p data-i18n="k342">Algorithms and data structures, operating systems, databases, networks and software engineering.</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="job-when" data-i18n="k343">in progress</div>
+        <div>
+          <h3 data-i18n="k344">M.Sc. research — Robotics &amp; Embodied AI</h3>
+          <span class="tag-inline" data-i18n="k346">research direction</span>
+          <p data-i18n="k345b">Robot perception, motion control and vision-guided manipulation on the AR4 platform.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -558,12 +586,12 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
-    <div class="kicker reveal">05 — Contact</div>
-    <p class="contact-cta reveal" data-i18n="k228">Backend and ML roles — or anything where software has to meet the physical world. Let's talk.</p>
+    <div class="kicker reveal" data-i18n="k336">06 — Contact</div>
+    <p class="contact-cta reveal" data-i18n="k228">Robotics, embodied AI and vision-guided manipulation — research collaborations, R&amp;D roles and projects where perception meets motion. Let's talk.</p>
     <div class="contact-links reveal">
       <a href="https://github.com/OneM1" target="_blank" rel="noopener" data-i18n="k229">github.com/OneM1 ↗</a>
       <a href="mailto:15d-b429vukult@dingtalk.com" data-i18n="k230">15d-b429vukult@dingtalk.com</a>
-      <a href="assets/Mouad-El-Hourre-Resume.pdf?v=20261203b" download data-i18n="k231">Download résumé ↓</a>
+      <a href="assets/Mouad-El-Hourre-Resume.pdf?v=20261219" download data-i18n="k231">Download résumé ↓</a>
     </div>
   </div>
 </section>
