@@ -249,10 +249,33 @@
     <div class="sec-head reveal"><span class="sec-num" data-i18n="k165">02</span><h2 data-i18n="k166">Selected Projects</h2></div>
     <p class="proj-intro reveal" data-i18n="k167">Robotics, vision and applied AI first — where software meets hardware. The backend and ML systems work follows.</p>
     <div class="proj-grid">
+      <!-- ================= P-01 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
+      <a class="proj featured reveal" href="projects/vision-pick-place.html">
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-id">P-01</span><span class="proj-arrow">↗</span></div>
+          <h3>Vision-Guided Pick-and-Place — AR4</h3>
+          <p class="qmr" data-i18n="k364">Question → Can a camera guide a gripper to a real part? · Method → 26-point RANSAC homography → ArUco reference → HMI pick-and-lift · Result → 2.515 mm LOO RMS; picks executed on the arm</p>
+          <p>The capstone that closes the loop from camera to motion, written up as a full 29-page course report. Calibrated the fixed camera with a robust homography (1.55 mm fit / 2.52 mm leave-one-out RMS), locked an ArUco reference when the deploy camera shifted domain, built a custom 3D-printed servo gripper for the grasp, and generated reviewed AR4 HMI programs that picked real objects off the workspace.</p>
+          <ul class="proj-points">
+            <li>26 checkerboard touch points → RANSAC homography → 2.515 mm leave-one-out RMS</li>
+            <li>ArUco ID 2 + confirmed hover pose → six-step HMI pick-and-lift, executed on the physical arm</li>
+            <li>3D-printed servo gripper — DS3225 + gear-driven jaws on an Arduino Mega 2560</li>
+            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-05)</li>
+          </ul>
+          <p class="proj-caption">▸ full report (PDF) + system, gripper &amp; pick-lift figures on the project page →</p>
+          <div class="tags"><span class="tag">AR4</span><span class="tag">Servo gripper</span><span class="tag">ArUco</span><span class="tag">Camera calibration</span><span class="tag">Homography</span><span class="tag">HMI motion</span></div>
+        </div>
+        <div class="proj-media">
+          <img class="wide" src="assets/projects/ar4-vps-system.png" alt="Overall vision-guided system: camera, AR4 arm, 3D-printed gripper, checkerboard and computer" loading="lazy">
+          <img src="assets/projects/gripper-ar4-assembled.png" alt="3D-printed servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
+          <img src="assets/projects/ar4-vps-aruco-detection.png" alt="ArUco ID 2 detection with mapped robot coordinates in the capture window" loading="lazy">
+          <img src="assets/projects/ar4-vps-pick-lift.png" alt="Four-stage pick-and-lift sequence: hover, descent, grasp and lift" loading="lazy">
+        </div>
+      </a>
       <!-- ★ REAL PROJECT — Whiteboard Drawing Robot (AR4). Full gallery + demo video on the project page. -->
       <a class="proj featured reveal" href="projects/whiteboard-drawing-robot.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-01</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-02</span><span class="proj-arrow">↗</span></div>
           <h3>Whiteboard Drawing Robot — AR4</h3>
           <p class="qmr" data-i18n="k358">Question → Can a 6-axis arm draw clean vector art? · Method → SVG → jscut CAM → G-code → AR4 motion · Result → portraits, cartoons and text drawn on a whiteboard</p>
           <p>End-to-end robotic art pipeline on an Annin Robotics AR4: SVG artwork → jscut CAM toolpaths →
@@ -268,10 +291,10 @@
           <img src="assets/robotics/ar4-photo-4.jpg" alt="AR4 arm drawing on whiteboard — photo 4" loading="lazy">
         </div>
       </a>
-      <!-- ================= P-02 · PEN PLOTTER — DRAWING MACHINE ================= -->
+      <!-- ================= P-03 · PEN PLOTTER — DRAWING MACHINE ================= -->
       <a class="proj featured reveal" href="projects/pen-plotter.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-02</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-03</span><span class="proj-arrow">↗</span></div>
           <h3>Pen Plotter — Drawing Machine</h3>
           <p class="qmr" data-i18n="k359">Question → Can photo detail survive a pen? · Method → image → hatch/stipple strokes → G-code → stepper plotter · Result → full portraits and scenes in ink</p>
           <p>Took the same G-code toolchain that drives the AR4 and pointed it at a desktop pen plotter:
@@ -294,10 +317,10 @@
         </div>
       </a>
 
-      <!-- ================= P-03 · TIC-TAC-TOE OPPONENT ================= -->
+      <!-- ================= P-04 · TIC-TAC-TOE OPPONENT ================= -->
       <a class="proj featured reveal" href="projects/tictactoe-opponent.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-03</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-04</span><span class="proj-arrow">↗</span></div>
           <h3>Tic-Tac-Toe Opponent — Hand-Drawn Moves, Plotter Replies</h3>
           <p class="qmr" data-i18n="k360">Question → Can a machine read a hand-drawn move? · Method → camera + corner detection → board state → game AI → plotted reply · Result → games played entirely on paper</p>
           <p>Built a tic-tac-toe game on top of the pen plotter. The first version took moves from a terminal
@@ -318,10 +341,10 @@
         </div>
       </a>
 
-      <!-- ================= P-04 · VISION → DATASET → YOLO ================= -->
+      <!-- ================= P-05 · VISION → DATASET → YOLO ================= -->
       <a class="proj featured reveal" href="projects/yolo-lab-parts.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-04</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-05</span><span class="proj-arrow">↗</span></div>
           <h3>6-Class Lab-Parts Dataset &amp; Fine-Tuned YOLO</h3>
           <p class="qmr" data-i18n="k361">Question → Does a pretrained detector know lab parts? · Method → GigE capture → 6-class Roboflow dataset → fine-tuned YOLO · Result → live detections at 0.93–0.98 confidence</p>
           <p>Started with bring-up: an industrial Dahua A5131MG75 GigE camera on the AR4 cell — tuned in
@@ -345,10 +368,10 @@
         </div>
       </a>
 
-      <!-- ================= P-05 · EXAM SOLVER ================= -->
+      <!-- ================= P-06 · EXAM SOLVER ================= -->
       <a class="proj featured reveal" href="projects/exam-solver.html">
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-05</span><span class="proj-arrow">↗</span></div>
+          <div class="proj-top"><span class="proj-id">P-06</span><span class="proj-arrow">↗</span></div>
           <h3>Exam Solver — Camera-to-LLM Answering &amp; Grading</h3>
           <p class="qmr" data-i18n="k362">Question → Can an LLM solve and grade a paper sheet? · Method → camera → Kimi OCR → solve/grade → marked sheet + JSON report · Result → 10/10, grade A on a demo quiz</p>
           <p>A program that sits between a paper exam and an LLM. Point a camera at an exam sheet on the desk,
@@ -372,9 +395,9 @@
         </div>
       </a>
 
-      <!-- ================= P-06 · RASPBERRY PI VOICE ASSISTANT ================= -->
+      <!-- ================= P-07 · RASPBERRY PI VOICE ASSISTANT ================= -->
       <a class="proj wide-card reveal" href="projects/voice-assistant.html">
-        <div class="proj-top"><span class="proj-id">P-06</span><span class="proj-arrow">↗</span></div>
+        <div class="proj-top"><span class="proj-id">P-07</span><span class="proj-arrow">↗</span></div>
         <h3>Raspberry Pi Voice Assistant — Kimi Speech Loop</h3>
           <p class="qmr" data-i18n="k363">Question → Can speech-to-LLM-to-speech run on-device? · Method → Pi mic → ASR → Kimi k2.6 → TTS · Result → full loop verified on Raspberry Pi</p>
         <p>A voice agent that runs entirely on a Raspberry Pi: a USB camera microphone captures speech, the
@@ -392,29 +415,7 @@
         <img src="assets/projects/pi-voice-terminal.png" alt="The voice assistant running in a terminal on the Raspberry Pi: NEO banner, status bar showing mic ready, Kimi k2.6 and speaker, and a spoken exchange about parallel vs sequential processing and quantization" loading="lazy" style="width:100%;height:auto;margin-top:22px;border:1px solid var(--line);background:#111">
       </a>
 
-      <!-- ================= P-07 · VISION-GUIDED PICK-AND-PLACE (course report, incl. gripper) ================= -->
-      <a class="proj featured reveal" href="projects/vision-pick-place.html">
-        <div class="proj-body">
-          <div class="proj-top"><span class="proj-id">P-07</span><span class="proj-arrow">↗</span></div>
-          <h3>Vision-Guided Pick-and-Place — AR4</h3>
-          <p class="qmr" data-i18n="k364">Question → Can a camera guide a gripper to a real part? · Method → 26-point RANSAC homography → ArUco reference → HMI pick-and-lift · Result → 2.515 mm LOO RMS; picks executed on the arm</p>
-          <p>The capstone that closes the loop from camera to motion, written up as a full 29-page course report. Calibrated the fixed camera with a robust homography (1.55 mm fit / 2.52 mm leave-one-out RMS), locked an ArUco reference when the deploy camera shifted domain, built a custom 3D-printed servo gripper for the grasp, and generated reviewed AR4 HMI programs that picked real objects off the workspace.</p>
-          <ul class="proj-points">
-            <li>26 checkerboard touch points → RANSAC homography → 2.515 mm leave-one-out RMS</li>
-            <li>ArUco ID 2 + confirmed hover pose → six-step HMI pick-and-lift, executed on the physical arm</li>
-            <li>3D-printed servo gripper — DS3225 + gear-driven jaws on an Arduino Mega 2560</li>
-            <li>YOLO detector not used here: train/deploy camera-domain shift → ArUco used instead (detector lives in P-04)</li>
-          </ul>
-          <p class="proj-caption">▸ full report (PDF) + system, gripper &amp; pick-lift figures on the project page →</p>
-          <div class="tags"><span class="tag">AR4</span><span class="tag">Servo gripper</span><span class="tag">ArUco</span><span class="tag">Camera calibration</span><span class="tag">Homography</span><span class="tag">HMI motion</span></div>
-        </div>
-        <div class="proj-media">
-          <img class="wide" src="assets/projects/ar4-vps-system.png" alt="Overall vision-guided system: camera, AR4 arm, 3D-printed gripper, checkerboard and computer" loading="lazy">
-          <img src="assets/projects/gripper-ar4-assembled.png" alt="3D-printed servo gripper assembled and mounted on the AR4 wrist" loading="lazy">
-          <img src="assets/projects/ar4-vps-aruco-detection.png" alt="ArUco ID 2 detection with mapped robot coordinates in the capture window" loading="lazy">
-          <img src="assets/projects/ar4-vps-pick-lift.png" alt="Four-stage pick-and-lift sequence: hover, descent, grasp and lift" loading="lazy">
-        </div>
-      </a>      <!-- ================= P-08 · TSSQ ================= -->
+      <!-- ================= P-08 · TSSQ ================= -->
       <div class="proj featured reveal gcard">
         <div class="proj-body">
           <div class="proj-top"><span class="proj-id" data-i18n="k168">P-08</span>
